@@ -15,7 +15,7 @@ Projekti në lëndën Dizajni i Sistemit të Softuerit
  <td>Pacienti, Vizita, Diagnoza, Alergjia, Vaksina, Mjeku, Institucioni, Korrigjimi, ShenimiIQasjes, Receta, Ilaçi, Dhënia, Barnatorja,RreshtiIRecetes </td>
  </tr>
  <tr>
- <td>Lirika</td>
+ <td></td>
  <td></td>
  <td>  </td>
  </tr>
