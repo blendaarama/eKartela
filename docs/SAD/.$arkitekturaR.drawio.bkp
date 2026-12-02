@@ -1,0 +1,110 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/29.6.6 Chrome/144.0.7559.236 Electron/40.8.4 Safari/537.36" version="29.6.6">
+  <diagram name="Page-1" id="D3X2t1gGfA64tGnrjFlz">
+    <mxGraphModel dx="582" dy="503" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="XTveyEPXlUNt1YqlUS1V-1" parent="1" style="whiteSpace=wrap;strokeWidth=2;fillColor=light-dark(#eeeeee,#1f2020);strokeColor=light-dark(#999999,#cccccc);fontColor=light-dark(#333333,#cccccc);verticalAlign=top;" value="eKartela" vertex="1">
+          <mxGeometry height="894" width="1004" x="20" y="124" as="geometry" />
+        </mxCell>
+        <mxCell id="XTveyEPXlUNt1YqlUS1V-2" parent="1" style="whiteSpace=wrap;strokeWidth=2;fillColor=light-dark(#eeeeee,#1f2020);strokeColor=light-dark(#999999,#cccccc);fontColor=light-dark(#333333,#cccccc);verticalAlign=top;" value="Shtresa e Qasjes në të Dhëna" vertex="1">
+          <mxGeometry height="312" width="675" x="137" y="681" as="geometry" />
+        </mxCell>
+        <mxCell id="XTveyEPXlUNt1YqlUS1V-3" parent="1" style="whiteSpace=wrap;strokeWidth=2;fillColor=light-dark(#eeeeee,#1f2020);strokeColor=light-dark(#999999,#cccccc);fontColor=light-dark(#333333,#cccccc);verticalAlign=top;" value="Shtresa e Logjikës së Biznesit" vertex="1">
+          <mxGeometry height="280" width="865" x="139" y="303" as="geometry" />
+        </mxCell>
+        <mxCell id="XTveyEPXlUNt1YqlUS1V-4" parent="1" style="whiteSpace=wrap;strokeWidth=2;fillColor=light-dark(#eeeeee,#1f2020);strokeColor=light-dark(#999999,#cccccc);fontColor=light-dark(#333333,#cccccc);verticalAlign=top;" value="Shtresa e Prezantimit" vertex="1">
+          <mxGeometry height="104" width="645" x="40" y="149" as="geometry" />
+        </mxCell>
+        <mxCell id="XTveyEPXlUNt1YqlUS1V-5" parent="1" style="whiteSpace=wrap;strokeWidth=2;fillColor=#d5e8d4;strokeColor=#82b366;" value="Pacienti" vertex="1">
+          <mxGeometry height="34" width="117" x="553" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="XTveyEPXlUNt1YqlUS1V-6" parent="1" style="whiteSpace=wrap;strokeWidth=2;fillColor=#d5e8d4;strokeColor=#82b366;" value="Mjeku" vertex="1">
+          <mxGeometry height="34" width="103" x="289" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="XTveyEPXlUNt1YqlUS1V-7" parent="1" style="whiteSpace=wrap;strokeWidth=2;fillColor=#d5e8d4;strokeColor=#82b366;" value="Farmacisti" vertex="1">
+          <mxGeometry height="34" width="135" x="64" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="XTveyEPXlUNt1YqlUS1V-8" parent="1" style="whiteSpace=wrap;strokeWidth=2;fillColor=#d5e8d4;strokeColor=#82b366;" value="Ndërfaqja Klinike" vertex="1">
+          <mxGeometry height="54" width="185" x="460" y="174" as="geometry" />
+        </mxCell>
+        <mxCell id="XTveyEPXlUNt1YqlUS1V-9" parent="1" style="whiteSpace=wrap;strokeWidth=2;fillColor=#d5e8d4;strokeColor=#82b366;" value="Ndërfaqja e Recetave" vertex="1">
+          <mxGeometry height="54" width="215" x="64" y="174" as="geometry" />
+        </mxCell>
+        <mxCell id="XTveyEPXlUNt1YqlUS1V-37" edge="1" parent="1" source="XTveyEPXlUNt1YqlUS1V-10" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;curved=0;" target="XTveyEPXlUNt1YqlUS1V-11">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="520" y="431" />
+              <mxPoint x="653" y="431" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="XTveyEPXlUNt1YqlUS1V-39" connectable="0" parent="XTveyEPXlUNt1YqlUS1V-37" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="Kërkon përmbledhjen e recetës" vertex="1">
+          <mxGeometry relative="1" x="-0.7798" as="geometry">
+            <mxPoint x="2" y="-7" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="XTveyEPXlUNt1YqlUS1V-10" parent="1" style="whiteSpace=wrap;strokeWidth=2;fillColor=#d5e8d4;strokeColor=#82b366;" value="Moduli i Kartelës Klinike" vertex="1">
+          <mxGeometry height="54" width="233" x="391" y="328" as="geometry" />
+        </mxCell>
+        <mxCell id="XTveyEPXlUNt1YqlUS1V-11" parent="1" style="whiteSpace=wrap;strokeWidth=2;fillColor=#d5e8d4;strokeColor=#82b366;" value="Moduli i Recetave dhe Sigurisë së Barnave" vertex="1">
+          <mxGeometry height="78" width="260" x="523" y="480" as="geometry" />
+        </mxCell>
+        <mxCell id="XTveyEPXlUNt1YqlUS1V-12" parent="1" style="whiteSpace=wrap;strokeWidth=2;fillColor=#d5e8d4;strokeColor=#82b366;" value="Repository Klinik" vertex="1">
+          <mxGeometry height="54" width="180" x="172" y="718" as="geometry" />
+        </mxCell>
+        <mxCell id="XTveyEPXlUNt1YqlUS1V-13" parent="1" style="whiteSpace=wrap;strokeWidth=2;fillColor=#d5e8d4;strokeColor=#82b366;" value="Repository i Recetave" vertex="1">
+          <mxGeometry height="44" width="241" x="532.5" y="728" as="geometry" />
+        </mxCell>
+        <mxCell id="XTveyEPXlUNt1YqlUS1V-14" parent="1" style="shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=10;strokeWidth=2;whiteSpace=wrap;fillColor=#d5e8d4;strokeColor=#82b366;" value="Baza e të Dhënave&#xa;" vertex="1">
+          <mxGeometry height="70" width="210" x="360" y="850" as="geometry" />
+        </mxCell>
+        <mxCell id="XTveyEPXlUNt1YqlUS1V-15" edge="1" parent="1" source="XTveyEPXlUNt1YqlUS1V-8" style="startArrow=none;endArrow=block;exitX=0.5;exitY=1;entryX=0.5;entryY=0;rounded=0;" target="XTveyEPXlUNt1YqlUS1V-10" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="XTveyEPXlUNt1YqlUS1V-16" edge="1" parent="1" source="XTveyEPXlUNt1YqlUS1V-9" style="startArrow=none;endArrow=block;exitX=0.5;exitY=1;entryX=0;entryY=0.17;rounded=1;" target="XTveyEPXlUNt1YqlUS1V-11" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="XTveyEPXlUNt1YqlUS1V-17" edge="1" parent="1" source="XTveyEPXlUNt1YqlUS1V-10" style="startArrow=none;endArrow=block;exitX=0.09;exitY=1;entryX=0.5;entryY=0;rounded=1;" target="XTveyEPXlUNt1YqlUS1V-12" value="Lexon dhe ruan të dhënat klinike">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="XTveyEPXlUNt1YqlUS1V-18" edge="1" parent="1" source="XTveyEPXlUNt1YqlUS1V-11" style="startArrow=none;endArrow=block;exitX=0.5;exitY=1;entryX=0.5;entryY=0;rounded=0;" target="XTveyEPXlUNt1YqlUS1V-13" value="Lexon barnat aktive dhe ruan recetat e dhëniet">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="XTveyEPXlUNt1YqlUS1V-19" edge="1" parent="1" source="XTveyEPXlUNt1YqlUS1V-12" style="startArrow=none;endArrow=block;exitX=0.5;exitY=1;entryX=0;entryY=0.22;rounded=0;" target="XTveyEPXlUNt1YqlUS1V-14" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="XTveyEPXlUNt1YqlUS1V-20" edge="1" parent="1" source="XTveyEPXlUNt1YqlUS1V-13" style="startArrow=none;endArrow=block;exitX=0.5;exitY=1;entryX=0.96;entryY=0;rounded=0;" target="XTveyEPXlUNt1YqlUS1V-14" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="XTveyEPXlUNt1YqlUS1V-21" edge="1" parent="1" source="XTveyEPXlUNt1YqlUS1V-11" style="startArrow=none;endArrow=block;exitX=0.49;exitY=0;entryX=0.68;entryY=1;rounded=1;" target="XTveyEPXlUNt1YqlUS1V-10" value="Kërkon të dhëna klinike">
+          <mxGeometry relative="1" x="0.0061" y="-15" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="XTveyEPXlUNt1YqlUS1V-22" edge="1" parent="1" source="XTveyEPXlUNt1YqlUS1V-10" style="dashed=1;dashPattern=2 3;startArrow=none;endArrow=block;exitX=0.34;exitY=1;entryX=0.12;entryY=0;rounded=1;" target="XTveyEPXlUNt1YqlUS1V-11" value="Kthen të dhënat klinike">
+          <mxGeometry relative="1" x="0.3861" y="15" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="XTveyEPXlUNt1YqlUS1V-23" edge="1" parent="1" source="XTveyEPXlUNt1YqlUS1V-11" style="startArrow=none;endArrow=block;exitX=0.87;exitY=0;entryX=1;entryY=0.99;rounded=1;" target="XTveyEPXlUNt1YqlUS1V-10" value="Kthen përmbledhjen te recetës">
+          <mxGeometry relative="1" x="-1" y="-29" as="geometry">
+            <mxPoint x="3" y="3" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="XTveyEPXlUNt1YqlUS1V-24" edge="1" parent="1" source="XTveyEPXlUNt1YqlUS1V-5" style="startArrow=none;endArrow=block;exitX=0.5;exitY=1;entryX=0.72;entryY=0;rounded=0;" target="XTveyEPXlUNt1YqlUS1V-8" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="XTveyEPXlUNt1YqlUS1V-25" edge="1" parent="1" source="XTveyEPXlUNt1YqlUS1V-6" style="startArrow=none;endArrow=block;exitX=0.13;exitY=1;entryX=0;entryY=0.16;rounded=1;" target="XTveyEPXlUNt1YqlUS1V-8" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="XTveyEPXlUNt1YqlUS1V-26" edge="1" parent="1" source="XTveyEPXlUNt1YqlUS1V-6" style="startArrow=none;endArrow=block;exitX=0.86;exitY=1;entryX=0.99;entryY=0;rounded=0;" target="XTveyEPXlUNt1YqlUS1V-9" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="XTveyEPXlUNt1YqlUS1V-27" edge="1" parent="1" source="XTveyEPXlUNt1YqlUS1V-7" style="startArrow=none;endArrow=block;exitX=0.5;exitY=1;entryX=0.31;entryY=0;rounded=1;" target="XTveyEPXlUNt1YqlUS1V-9" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
