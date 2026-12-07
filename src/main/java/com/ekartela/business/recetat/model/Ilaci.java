@@ -1,0 +1,31 @@
+package com.ekartela.business.recetat.model;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+
+@Entity
+public class Ilaci {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    private String emri;
+    private String substancaAktive;
+    private String forma;
+
+    protected Ilaci() { }
+
+    public Ilaci(String emri, String substancaAktive, String forma) {
+        this.emri = emri;
+        this.substancaAktive = substancaAktive;
+        this.forma = forma;
+    }
+
+    public Long getId() { return id; }
+    public String getEmri() { return emri; }
+    public String getSubstancaAktive() { return substancaAktive; }
+    public String getForma() { return forma; }
+}
