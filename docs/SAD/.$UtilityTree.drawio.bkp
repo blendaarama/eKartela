@@ -1,0 +1,176 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/29.6.6 Chrome/144.0.7559.236 Electron/40.8.4 Safari/537.36" version="29.6.6">
+  <diagram name="Page-1" id="S9FigygOFqJCN7kHcDKw">
+    <mxGraphModel dx="962" dy="751" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="imtGwI1wampBa8U7PJRr-162" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;span style=&quot;color: rgb(51, 51, 51);&quot;&gt;Utility&lt;/span&gt;" vertex="1">
+          <mxGeometry height="30" width="60" x="270" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="imtGwI1wampBa8U7PJRr-193" edge="1" parent="1" source="imtGwI1wampBa8U7PJRr-163" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;endFill=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="300" y="105" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="imtGwI1wampBa8U7PJRr-200" edge="1" parent="1" source="imtGwI1wampBa8U7PJRr-163" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;endFill=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="390" y="180" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="imtGwI1wampBa8U7PJRr-163" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;span style=&quot;color: rgb(51, 51, 51);&quot;&gt;Siguria&lt;/span&gt;" vertex="1">
+          <mxGeometry height="30" width="60" x="360" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="imtGwI1wampBa8U7PJRr-201" edge="1" parent="1" source="imtGwI1wampBa8U7PJRr-164" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;endFill=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="390" y="135" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="imtGwI1wampBa8U7PJRr-164" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;span style=&quot;color: rgb(51, 51, 51);&quot;&gt;Refuzimi i qasjes pa leje (H)&lt;/span&gt;" vertex="1">
+          <mxGeometry height="30" width="155" x="420" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="imtGwI1wampBa8U7PJRr-202" edge="1" parent="1" source="imtGwI1wampBa8U7PJRr-165" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;endFill=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="390" y="165" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="imtGwI1wampBa8U7PJRr-165" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;span style=&quot;color: rgb(51, 51, 51);&quot;&gt;Kufizimi i qasjes sipas rolit (H)&lt;/span&gt;" vertex="1">
+          <mxGeometry height="30" width="165" x="420" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="imtGwI1wampBa8U7PJRr-204" edge="1" parent="1" source="imtGwI1wampBa8U7PJRr-167" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;endFill=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="400" y="275" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="imtGwI1wampBa8U7PJRr-167" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;span style=&quot;color: rgb(51, 51, 51);&quot;&gt;Kontrolli i recetës (H)&lt;/span&gt;" vertex="1">
+          <mxGeometry height="30" width="120" x="433" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="imtGwI1wampBa8U7PJRr-214" edge="1" parent="1" source="imtGwI1wampBa8U7PJRr-169" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;endFill=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="400" y="385" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="imtGwI1wampBa8U7PJRr-169" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;span style=&quot;color: rgb(51, 51, 51);&quot;&gt;Ruajtja e korrigjimit të vizitës (H)&lt;/span&gt;" vertex="1">
+          <mxGeometry height="30" width="180" x="440" y="370" as="geometry" />
+        </mxCell>
+        <mxCell id="imtGwI1wampBa8U7PJRr-206" edge="1" parent="1" source="imtGwI1wampBa8U7PJRr-179" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;endFill=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="400" y="245" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="imtGwI1wampBa8U7PJRr-179" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;span style=&quot;color: rgb(51, 51, 51);&quot;&gt;Shfaqja e historikut të pacientit (M)&lt;/span&gt;" vertex="1">
+          <mxGeometry height="30" width="190" x="433" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="imtGwI1wampBa8U7PJRr-199" edge="1" parent="1" source="imtGwI1wampBa8U7PJRr-180" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;endFill=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="300" y="205" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="imtGwI1wampBa8U7PJRr-203" edge="1" parent="1" source="imtGwI1wampBa8U7PJRr-180" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;endFill=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="400" y="290" />
+            </Array>
+            <mxPoint x="400" y="290" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="imtGwI1wampBa8U7PJRr-180" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;span style=&quot;color: rgb(51, 51, 51);&quot;&gt;Performanca&lt;/span&gt;" vertex="1">
+          <mxGeometry height="30" width="73" x="360" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="imtGwI1wampBa8U7PJRr-196" edge="1" parent="1" source="imtGwI1wampBa8U7PJRr-181" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;endFill=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="300" y="315" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="imtGwI1wampBa8U7PJRr-207" edge="1" parent="1" source="imtGwI1wampBa8U7PJRr-181" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;endFill=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="400" y="400" />
+            </Array>
+            <mxPoint x="400" y="400" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="imtGwI1wampBa8U7PJRr-181" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;span style=&quot;color: rgb(51, 51, 51);&quot;&gt;Gjurmueshmëria&lt;/span&gt;" vertex="1">
+          <mxGeometry height="30" width="90" x="360" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="imtGwI1wampBa8U7PJRr-213" edge="1" parent="1" source="imtGwI1wampBa8U7PJRr-182" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;endFill=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="410" y="355" />
+              <mxPoint x="410" y="355" />
+            </Array>
+            <mxPoint x="400" y="355" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="imtGwI1wampBa8U7PJRr-182" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;span style=&quot;color: rgb(51, 51, 51);&quot;&gt;Regjistrimi i qasjes në kartelë (H)&lt;/span&gt;" vertex="1">
+          <mxGeometry height="30" width="190" x="433" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="imtGwI1wampBa8U7PJRr-197" edge="1" parent="1" source="imtGwI1wampBa8U7PJRr-185" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;endFill=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="300" y="435" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="imtGwI1wampBa8U7PJRr-208" edge="1" parent="1" source="imtGwI1wampBa8U7PJRr-185" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;endFill=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="410" y="510" />
+            </Array>
+            <mxPoint x="410" y="510" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="imtGwI1wampBa8U7PJRr-185" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;span style=&quot;color: rgb(51, 51, 51);&quot;&gt;Siguria e barnave&lt;/span&gt;" vertex="1">
+          <mxGeometry height="30" width="110" x="360" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="imtGwI1wampBa8U7PJRr-215" edge="1" parent="1" source="imtGwI1wampBa8U7PJRr-186" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;endFill=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="410" y="475" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="imtGwI1wampBa8U7PJRr-186" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;span style=&quot;color: rgb(51, 51, 51);&quot;&gt;Zbulimi i alergjisë (H)&lt;/span&gt;" vertex="1">
+          <mxGeometry height="30" width="120" x="440" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="imtGwI1wampBa8U7PJRr-216" edge="1" parent="1" source="imtGwI1wampBa8U7PJRr-187" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;endFill=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="410" y="505" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="imtGwI1wampBa8U7PJRr-187" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;span style=&quot;color: rgb(51, 51, 51);&quot;&gt;Zbulimi i ndërveprimit të barnave (H)&lt;/span&gt;" vertex="1">
+          <mxGeometry height="30" width="200" x="440" y="490" as="geometry" />
+        </mxCell>
+        <mxCell id="imtGwI1wampBa8U7PJRr-198" edge="1" parent="1" source="imtGwI1wampBa8U7PJRr-188" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;endFill=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="300" y="535" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="imtGwI1wampBa8U7PJRr-209" edge="1" parent="1" source="imtGwI1wampBa8U7PJRr-188" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;endFill=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="400" y="611.025641025641" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="imtGwI1wampBa8U7PJRr-188" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;span style=&quot;color: rgb(51, 51, 51);&quot;&gt;Besueshmëria&lt;/span&gt;" vertex="1">
+          <mxGeometry height="30" width="80" x="360" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="imtGwI1wampBa8U7PJRr-217" edge="1" parent="1" source="imtGwI1wampBa8U7PJRr-189" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;endFill=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="400" y="575" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="imtGwI1wampBa8U7PJRr-189" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;span style=&quot;color: rgb(51, 51, 51);&quot;&gt;Dështimi i ruajtjes së vizitës (M)&lt;/span&gt;" vertex="1">
+          <mxGeometry height="30" width="180" x="440" y="560" as="geometry" />
+        </mxCell>
+        <mxCell id="imtGwI1wampBa8U7PJRr-218" edge="1" parent="1" source="imtGwI1wampBa8U7PJRr-190" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;endFill=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="400" y="595" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="imtGwI1wampBa8U7PJRr-190" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;span style=&quot;color: rgb(51, 51, 51);&quot;&gt;Dështimi i ruajtjes së recetës (M)&lt;/span&gt;" vertex="1">
+          <mxGeometry height="30" width="180" x="443" y="580" as="geometry" />
+        </mxCell>
+        <mxCell id="imtGwI1wampBa8U7PJRr-191" edge="1" parent="1" source="imtGwI1wampBa8U7PJRr-162" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;endFill=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="300" y="538" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
