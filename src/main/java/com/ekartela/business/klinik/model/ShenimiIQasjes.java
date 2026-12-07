@@ -18,11 +18,9 @@ public class ShenimiIQasjes {
     private String veprimi;
     private String arsyeja;
 
-    // Pacienti kartela e të cilit është hapur ("kartela e hapur")
     @ManyToOne
     private Pacienti pacienti;
 
-    // Mjeku që e ka hapur kartelën ("hap kartelen")
     @ManyToOne
     private Mjeku mjeku;
 

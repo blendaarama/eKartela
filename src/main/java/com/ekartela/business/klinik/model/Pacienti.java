@@ -25,12 +25,10 @@ public class Pacienti {
     private String gjinia;
     private String telefoni;
 
-    // Pacienti 1 --- 0..* Alergjia ("ka")
     @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
     @JoinColumn(name = "pacienti_id")
     private List<Alergjia> alergjite = new ArrayList<>();
 
-    // Pacienti 1 --- 0..* Vaksina ("merr")
     @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
     @JoinColumn(name = "pacienti_id")
     private List<Vaksina> vaksinat = new ArrayList<>();

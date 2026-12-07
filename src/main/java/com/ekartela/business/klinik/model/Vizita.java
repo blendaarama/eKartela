@@ -29,24 +29,19 @@ public class Vizita {
 
     private String shenimiKlinik;
 
-    // Pacienti 1 --- 0..* Vizita ("ka")
     @ManyToOne
     private Pacienti pacienti;
 
-    // Mjeku 1 --- 0..* Vizita ("kryen")
     @ManyToOne
     private Mjeku mjeku;
 
-    // Institucioni 1 --- 0..* Vizita ("zhvillohet në")
     @ManyToOne
     private Institucioni institucioni;
 
-    // Vizita 1 --- 0..* Diagnoza ("përmban")
     @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
     @JoinColumn(name = "vizita_id")
     private List<Diagnoza> diagnozat = new ArrayList<>();
 
-    // Vizita 1 --- 0..* Korrigjimi ("korrigjohet me")
     @OneToMany(cascade = CascadeType.ALL)
     @JoinColumn(name = "vizita_id")
     private List<Korrigjimi> korrigjimet = new ArrayList<>();
@@ -64,7 +59,7 @@ public class Vizita {
         this.gjendja = GjendjaVizites.NE_PROCES;
     }
 
-    // Para-kushti: vizita është NE_PROCES. Pas-kushti: diagnoza shtohet, gjendja mbetet NE_PROCES.
+    // diagnoza shtohet vetem kur vizita eshte ne proces
     public void shtoDiagnoze(Diagnoza d) {
         if (!eshteNeProces()) {
             throw new IllegalStateException("Diagnoza shtohet vetëm kur vizita është NE_PROCES.");
@@ -76,7 +71,7 @@ public class Vizita {
         diagnozat.add(d);
     }
 
-    // Para-kushti: vizita është NE_PROCES. Pas-kushti: gjendja është E_MBYLLUR.
+    // vizita mbyllet vetem nje here
     public void mbyll() {
         if (!eshteNeProces()) {
             throw new IllegalStateException("Vetëm një vizitë NE_PROCES mund të mbyllet.");
@@ -84,8 +79,7 @@ public class Vizita {
         this.gjendja = GjendjaVizites.E_MBYLLUR;
     }
 
-    // Para-kushti: vizita është E_MBYLLUR; k ka arsye dhe tekst të ri.
-    // Pas-kushti: k shtohet; diagnozat origjinale nuk ndryshojnë.
+    // korrigjimi shtohet vetem kur vizita eshte e mbyllur
     public void shtoKorrigjim(Korrigjimi k) {
         if (!eshteEMbyllur()) {
             throw new IllegalStateException("Korrigjimi shtohet vetëm kur vizita është E_MBYLLUR.");

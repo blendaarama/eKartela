@@ -18,7 +18,6 @@ public class Korrigjimi {
     private String arsyeja;
     private String tekstiIRi;
 
-    // Mjeku që e ka shkruar korrigjimin (Mjeku 1 --- 0..* Korrigjimi, "shkruan")
     @ManyToOne
     private Mjeku mjeku;
 
