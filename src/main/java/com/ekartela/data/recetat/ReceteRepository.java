@@ -1,0 +1,10 @@
+package com.ekartela.data.recetat;
+
+import com.ekartela.business.recetat.model.Receta;
+import java.util.List;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface ReceteRepository extends JpaRepository<Receta, Long> {
+
+    List<Receta> findByIdVizite(Long idVizite);
+}
