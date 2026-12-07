@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<title>eKartela - demo</title>
+<style>
+  body { font-family: Arial, sans-serif; max-width: 960px; margin: 20px auto; padding: 0 16px; color: #222; }
+  h1 { font-size: 24px; margin-bottom: 4px; }
+  h2 { font-size: 18px; margin-top: 32px; border-bottom: 1px solid #ccc; padding-bottom: 4px; }
+  .nota { color: #555; font-size: 14px; }
+  .hap { border: 1px solid #ccc; border-radius: 4px; padding: 10px 12px; margin: 10px 0; }
+  .hap h3 { margin: 0 0 4px; font-size: 15px; }
+  .pershkrim { font-size: 13px; color: #555; margin-bottom: 6px; }
+  .url { font-family: monospace; font-size: 13px; background: #f2f2f2; padding: 2px 6px; }
+  textarea { width: 100%; box-sizing: border-box; font-family: monospace; font-size: 13px; height: 70px; margin-top: 6px; }
+  button { padding: 5px 14px; margin-top: 6px; cursor: pointer; }
+  pre { background: #f7f7f7; border: 1px solid #ddd; padding: 8px; font-size: 12px; max-height: 260px; overflow: auto; white-space: pre-wrap; display: none; margin: 8px 0 0; }
+  .ok { color: #1a7f37; font-weight: bold; }
+  .gabim { color: #b42318; font-weight: bold; }
+</style>
+</head>
+<body>
+<h1>eKartela - demo</h1>
+<p class="nota">Ekzekuto hapat me radhë. Id-të plotësohen vetë nga përgjigjet e mëparshme.
+Të dhënat testuese (pacienti 1, mjeku 1, ilaçet 1-3, barnatorja 1) krijohen kur niset aplikacioni.
+Nëse e rinis aplikacionin, databaza zbrazet dhe fillon nga e para.</p>
+
+<div id="hapat"></div>
+
+<script>
+var s = { idVizite: 1, idParalajmerim: 1, idRresht: 1 };
+var hapat = [];
+
+function seksion(titulli) { hapat.push({ seksion: titulli }); }
+function hap(t) { hapat.push(t); }
+
+seksion('A. Alergji, paralajmërim dhe vendimi i mjekut');
+hap({ titulli: '1. Kartela Klinike: regjistro alergji te pacienti', pershkrimi: 'Pacienti 1 është alergjik ndaj Penicilinës.',
+  metoda: 'POST', url: function () { return '/api/klinik/pacientet/1/te-dhena'; },
+  trupi: function () { return '{"lloji":"ALERGJI","substanca":"Penicilina","ashpersia":"e larte","reaksioni":"skuqje","statusi":"aktive"}'; } });
+hap({ titulli: '2. Kartela Klinike: regjistro vizitë', pershkrimi: 'Vizita hapet me gjendje NE_PROCES.',
+  metoda: 'POST', url: function () { return '/api/klinik/vizitat'; },
+  trupi: function () { return '{"idPacienti":1,"idMjeku":1,"idInstitucioni":1,"arsyeja":"kontroll"}'; },
+  pas: function (r) { s.idVizite = r.id; } });
+hap({ titulli: '3. Recetat: kontrollo recetën me Amoksicilin', pershkrimi: 'Moduli i Recetave merr alergjitë nga Kartela Klinike dhe gjen rrezik.',
+  metoda: 'POST', url: function () { return '/api/recetat/kontrollo'; },
+  trupi: function () { return '{"idPacienti":1,"idMjeku":1,"idVizite":' + s.idVizite + ',"rreshtat":[{"idIlaci":1,"doza":"1x3","sasia":10}]}'; },
+  pas: function (r) { s.idRresht = r.receta.rreshtat[0].id; if (r.paralajmerimet.length) { s.idParalajmerim = r.paralajmerimet[0].id; } } });
+hap({ titulli: '4. Recetat: barnatorja provon të japë ilaçin pa vendim', pershkrimi: 'Duhet të refuzohet (gabim 409).',
+  metoda: 'POST', url: function () { return '/api/recetat/dhenie'; },
+  trupi: function () { return '{"idRreshti":' + s.idRresht + ',"idBarnatore":1,"sasia":5,"dataOra":"2026-12-08T10:00:00"}'; } });
+hap({ titulli: '5. Recetat: mjeku vendos VAZHDON me arsye', pershkrimi: 'Pa arsye do të marrësh gabim 400.',
+  metoda: 'POST', url: function () { return '/api/recetat/paralajmerimet/' + s.idParalajmerim + '/vendim'; },
+  trupi: function () { return '{"vendimi":"VAZHDON","arsyeja":"benefiti eshte me i madh"}'; } });
+hap({ titulli: '6. Recetat: barnatorja jep 5 nga 10', pershkrimi: 'Gjendja bëhet E_DHENE_PJESERISHT. Provo edhe një herë me 5 për E_DHENE_PLOTESISHT.',
+  metoda: 'POST', url: function () { return '/api/recetat/dhenie'; },
+  trupi: function () { return '{"idRreshti":' + s.idRresht + ',"idBarnatore":1,"sasia":5,"dataOra":"2026-12-08T10:00:00"}'; } });
+hap({ titulli: '7. Kartela Klinike: historiku i pacientit', pershkrimi: 'Përmban recetat që vijnë nga moduli i Recetave.',
+  metoda: 'GET', url: function () { return '/api/klinik/pacientet/1/historiku?idMjeku=1&arsyeja=demo'; } });
+
+seksion('B. Ndërveprim mes barnave dhe anulim');
+hap({ titulli: '8. Kartela Klinike: vizitë e re', pershkrimi: '',
+  metoda: 'POST', url: function () { return '/api/klinik/vizitat'; },
+  trupi: function () { return '{"idPacienti":1,"idMjeku":1,"idInstitucioni":1,"arsyeja":"kontroll i dyte"}'; },
+  pas: function (r) { s.idVizite = r.id; } });
+hap({ titulli: '9. Recetat: kontrollo Ibuprofen dhe Aspirin', pershkrimi: 'Rregulli i ndërveprimit gjen rrezik.',
+  metoda: 'POST', url: function () { return '/api/recetat/kontrollo'; },
+  trupi: function () { return '{"idPacienti":1,"idMjeku":1,"idVizite":' + s.idVizite + ',"rreshtat":[{"idIlaci":2,"doza":"1x2","sasia":10},{"idIlaci":3,"doza":"1x1","sasia":10}]}'; },
+  pas: function (r) { s.idRresht = r.receta.rreshtat[0].id; if (r.paralajmerimet.length) { s.idParalajmerim = r.paralajmerimet[0].id; } } });
+hap({ titulli: '10. Recetat: mjeku vendos ANULON', pershkrimi: 'Receta kalon në E_ANULUAR.',
+  metoda: 'POST', url: function () { return '/api/recetat/paralajmerimet/' + s.idParalajmerim + '/vendim'; },
+  trupi: function () { return '{"vendimi":"ANULON","arsyeja":""}'; } });
+
+seksion('C. Mbyllja e vizitës dhe korrigjimi');
+hap({ titulli: '11. Kartela Klinike: shto diagnozë (vizita ende në proces)', pershkrimi: '',
+  metoda: 'POST', url: function () { return '/api/klinik/vizitat/' + s.idVizite + '/diagnozat'; },
+  trupi: function () { return '{"kodiICD10":"J03","pershkrimi":"Tonsilit akut","statusi":"aktive"}'; } });
+hap({ titulli: '12. Kartela Klinike: mbyll vizitën', pershkrimi: 'Vetëm mjeku i vizitës mund ta mbyllë.',
+  metoda: 'POST', url: function () { return '/api/klinik/vizitat/' + s.idVizite + '/mbyll?idMjeku=1'; } });
+hap({ titulli: '13. Kartela Klinike: shto diagnozë pas mbylljes', pershkrimi: 'Duhet të refuzohet (gabim 409).',
+  metoda: 'POST', url: function () { return '/api/klinik/vizitat/' + s.idVizite + '/diagnozat'; },
+  trupi: function () { return '{"kodiICD10":"J02","pershkrimi":"Faringjit","statusi":"aktive"}'; } });
+hap({ titulli: '14. Kartela Klinike: shto korrigjim', pershkrimi: 'Korrigjimi ruhet veçmas, diagnozat origjinale nuk ndryshojnë.',
+  metoda: 'POST', url: function () { return '/api/klinik/vizitat/' + s.idVizite + '/korrigjime?idMjeku=1'; },
+  trupi: function () { return '{"arsyeja":"gabim shkrimi","tekstiIRi":"Tonsilit kronik"}'; } });
+
+var kontejner = document.getElementById('hapat');
+var elemente = [];
+
+hapat.forEach(function (h, i) {
+  if (h.seksion) {
+    var e = document.createElement('h2'); e.textContent = h.seksion; kontejner.appendChild(e); return;
+  }
+  var div = document.createElement('div'); div.className = 'hap';
+  var html = '<h3></h3><div class="pershkrim"></div><span class="url"></span>';
+  if (h.trupi) { html += '<br><textarea></textarea>'; }
+  html += '<br><button>Ekzekuto</button><div class="statusi"></div><pre></pre>';
+  div.innerHTML = html;
+  div.querySelector('h3').textContent = h.titulli;
+  div.querySelector('.pershkrim').textContent = h.pershkrimi;
+  var ta = div.querySelector('textarea');
+  h.div = div; h.ta = ta; h.ndryshuar = false;
+  if (ta) { ta.addEventListener('input', function () { h.ndryshuar = true; }); }
+  div.querySelector('button').addEventListener('click', function () { ekzekuto(h); });
+  kontejner.appendChild(div);
+});
+
+function rifresko() {
+  hapat.forEach(function (h) {
+    if (!h.div) { return; }
+    h.div.querySelector('.url').textContent = h.metoda + ' ' + h.url();
+    if (h.ta && !h.ndryshuar) { h.ta.value = h.trupi(); }
+  });
+}
+
+function ekzekuto(h) {
+  var opsione = { method: h.metoda, headers: {} };
+  if (h.ta) { opsione.headers['Content-Type'] = 'application/json'; opsione.body = h.ta.value; }
+  var statusi = h.div.querySelector('.statusi');
+  var pre = h.div.querySelector('pre');
+  fetch(h.url(), opsione).then(function (r) {
+    return r.text().then(function (tekst) { return { status: r.status, ok: r.ok, tekst: tekst }; });
+  }).then(function (r) {
+    var json = null;
+    try { json = JSON.parse(r.tekst); } catch (e) { }
+    statusi.innerHTML = '<span class="' + (r.ok ? 'ok' : 'gabim') + '">Statusi ' + r.status + '</span>';
+    pre.style.display = 'block';
+    pre.textContent = json ? JSON.stringify(json, null, 2) : (r.tekst || '(pa përgjigje)');
+    if (r.ok && json && h.pas) { try { h.pas(json); } catch (e) { } }
+    rifresko();
+  }).catch(function (e) {
+    statusi.innerHTML = '<span class="gabim">Nuk u lidh me aplikacionin: ' + e + '</span>';
+  });
+}
+
+rifresko();
+</script>
+</body>
+</html>
