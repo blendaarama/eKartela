@@ -1,16 +1,131 @@
 package com.ekartela.business.recetat.service;
 
+import com.ekartela.business.klinik.api.KontekstKlinik;
+import com.ekartela.business.klinik.api.KontekstKlinikApi;
+import com.ekartela.business.klinik.api.KontekstiKerkuesit;
 import com.ekartela.business.recetat.api.ReceteSummary;
 import com.ekartela.business.recetat.api.ReceteSummaryApi;
+import com.ekartela.business.recetat.model.Barnatorja;
+import com.ekartela.business.recetat.model.Dhenia;
+import com.ekartela.business.recetat.model.GjendjaRecetes;
+import com.ekartela.business.recetat.model.Ilaci;
+import com.ekartela.business.recetat.model.ParalajmerimiRecetes;
+import com.ekartela.business.recetat.model.Receta;
+import com.ekartela.business.recetat.model.RreshtiIRecetes;
+import com.ekartela.business.recetat.model.Vendimi;
+import com.ekartela.business.recetat.siguria.KontrolluesISigurise;
+import com.ekartela.data.recetat.BarnatorjaRepository;
+import com.ekartela.data.recetat.IlaciRepository;
+import com.ekartela.data.recetat.ParalajmerimiRecetesRepository;
+import com.ekartela.data.recetat.ReceteRepository;
+import java.time.LocalDateTime;
 import java.util.List;
+import java.util.NoSuchElementException;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
-// perkohesisht kthen liste bosh, e plotesojme me vone
 @Service
-public class ReceteServiceImpl implements ReceteSummaryApi {
+@Transactional
+public class ReceteServiceImpl implements ReceteService, ReceteSummaryApi {
 
+    private final ReceteRepository receteRepository;
+    private final IlaciRepository ilaciRepository;
+    private final BarnatorjaRepository barnatorjaRepository;
+    private final ParalajmerimiRecetesRepository paralajmerimiRepository;
+    private final KontrolluesISigurise kontrolluesISigurise;
+    private final KontekstKlinikApi kontekstKlinikApi;
+
+    public ReceteServiceImpl(ReceteRepository receteRepository,
+                             IlaciRepository ilaciRepository,
+                             BarnatorjaRepository barnatorjaRepository,
+                             ParalajmerimiRecetesRepository paralajmerimiRepository,
+                             KontrolluesISigurise kontrolluesISigurise,
+                             KontekstKlinikApi kontekstKlinikApi) {
+        this.receteRepository = receteRepository;
+        this.ilaciRepository = ilaciRepository;
+        this.barnatorjaRepository = barnatorjaRepository;
+        this.paralajmerimiRepository = paralajmerimiRepository;
+        this.kontrolluesISigurise = kontrolluesISigurise;
+        this.kontekstKlinikApi = kontekstKlinikApi;
+    }
+
+    // merr kontekstin nga moduli Klinik, krijon receten dhe e kontrollon me rregullat
     @Override
+    public RezultatiKontrollit kontrolloRecete(KerkesaRecete k) {
+        if (k.rreshtat() == null || k.rreshtat().isEmpty()) {
+            throw new IllegalArgumentException("Receta duhet te kete te pakten nje rresht.");
+        }
+        KontekstKlinik konteksti = kontekstKlinikApi.merrKontekstinKlinik(
+                k.idPacienti(), k.idVizite(), new KontekstiKerkuesit(k.idMjeku(), "kontroll i recetes"));
+        if (!"NE_PROCES".equals(konteksti.gjendjaVizites().name())) {
+            throw new IllegalStateException("Vizita nuk eshte aktive.");
+        }
+
+        Receta receta = new Receta(k.idPacienti(), k.idMjeku(), k.idVizite());
+        for (KerkesaRecete.Rresht rr : k.rreshtat()) {
+            Ilaci ilaci = ilaciRepository.findById(rr.idIlaci())
+                    .orElseThrow(() -> new NoSuchElementException("Ilaci nuk ekziston."));
+            receta.shtoRresht(new RreshtiIRecetes(ilaci, rr.doza(), rr.sasia()));
+        }
+        receta = receteRepository.save(receta);
+
+        List<ParalajmerimiRecetes> paralajmerimet = kontrolluesISigurise.kontrollo(receta, konteksti);
+        paralajmerimiRepository.saveAll(paralajmerimet);
+        return new RezultatiKontrollit(receta, paralajmerimet);
+    }
+
+    // VAZHDON kerkon arsye, ANULON e anulon recetën
+    @Override
+    public Receta regjistroVendim(Long idParalajmerimi, Vendimi vendimi, String arsyeja) {
+        ParalajmerimiRecetes p = paralajmerimiRepository.findById(idParalajmerimi)
+                .orElseThrow(() -> new NoSuchElementException("Paralajmerimi nuk ekziston."));
+        p.regjistroVendim(vendimi, arsyeja);
+        Receta receta = p.getReceta();
+        if (vendimi == Vendimi.ANULON) {
+            receta.anulo();
+        }
+        paralajmerimiRepository.save(p);
+        return receteRepository.save(receta);
+    }
+
+    // nuk lejohet dhenie nese ka paralajmerim pa vendim VAZHDON
+    @Override
+    public Receta regjistroDhenie(Long idRreshti, Long idBarnatore, int sasia, LocalDateTime dataOra) {
+        Receta receta = receteRepository.findByRreshtatId(idRreshti)
+                .orElseThrow(() -> new NoSuchElementException("Rreshti nuk ekziston."));
+        Barnatorja barnatorja = barnatorjaRepository.findById(idBarnatore)
+                .orElseThrow(() -> new NoSuchElementException("Barnatorja nuk ekziston."));
+        if (receta.getGjendja() == GjendjaRecetes.E_ANULUAR || !receta.eshteEVlefshme()) {
+            throw new IllegalStateException("Receta nuk eshte e vlefshme per dhenie.");
+        }
+        for (ParalajmerimiRecetes p : paralajmerimiRepository.findByRecetaId(receta.getId())) {
+            if (p.getVendimi() != Vendimi.VAZHDON) {
+                throw new IllegalStateException("Receta ka paralajmerim pa vendim VAZHDON.");
+            }
+        }
+        RreshtiIRecetes rreshti = receta.getRreshtat().stream()
+                .filter(r -> r.getId().equals(idRreshti)).findFirst().orElseThrow();
+        rreshti.shtoDhenie(new Dhenia(barnatorja, sasia, dataOra));
+        receta.perditesoGjendjenPasDhenies();
+        return receteRepository.save(receta);
+    }
+
+    // vetem lexim, asgje nuk ndryshon
+    @Override
+    @Transactional(readOnly = true)
+    public Receta shqyrtoRecete(Long idRecete, KontekstiFarmacistit kontekstiFarmacistit) {
+        barnatorjaRepository.findById(kontekstiFarmacistit.idBarnatorja())
+                .orElseThrow(() -> new NoSuchElementException("Farmacisti nuk eshte i autorizuar."));
+        return receteRepository.findById(idRecete)
+                .orElseThrow(() -> new NoSuchElementException("Receta nuk ekziston."));
+    }
+
+    // e perdor moduli Klinik per historikun
+    @Override
+    @Transactional(readOnly = true)
     public List<ReceteSummary> merrPermbledhjeRecete(Long idVizite) {
-        return List.of();
+        return receteRepository.findByIdVizite(idVizite).stream()
+                .map(r -> new ReceteSummary(r.getId(), r.getIdVizite(), r.getGjendja().name(), r.getDataOra()))
+                .toList();
     }
 }

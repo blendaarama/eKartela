@@ -25,6 +25,7 @@ import com.ekartela.presentation.klinik.VizitaDto;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.NoSuchElementException;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -44,7 +45,7 @@ public class KartelaServiceImpl implements KartelaService, KontekstKlinikApi {
                               ShenimiIQasjesRepository shenimiIQasjesRepository,
                               MjekuRepository mjekuRepository,
                               InstitucioniRepository institucioniRepository,
-                              ReceteSummaryApi receteSummaryApi) {
+                              @Lazy ReceteSummaryApi receteSummaryApi) {
         this.pacientiRepository = pacientiRepository;
         this.vizitaRepository = vizitaRepository;
         this.shenimiIQasjesRepository = shenimiIQasjesRepository;
