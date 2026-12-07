@@ -26,6 +26,7 @@ public class Receta {
     private Long idVizite;
 
     private LocalDateTime dataOra;
+    private LocalDateTime vlefshmeriaDeri;
 
     @Enumerated(EnumType.STRING)
     private GjendjaRecetes gjendja;
@@ -37,10 +38,16 @@ public class Receta {
     protected Receta() { }
 
     public Receta(Long idPacienti, Long idMjeku, Long idVizite) {
+        this(idPacienti, idMjeku, idVizite, LocalDateTime.now());
+    }
+
+    // receta vlen 30 dite nga data e leshimit
+    public Receta(Long idPacienti, Long idMjeku, Long idVizite, LocalDateTime dataOra) {
         this.idPacienti = idPacienti;
         this.idMjeku = idMjeku;
         this.idVizite = idVizite;
-        this.dataOra = LocalDateTime.now();
+        this.dataOra = dataOra;
+        this.vlefshmeriaDeri = dataOra.plusDays(30);
         this.gjendja = GjendjaRecetes.E_LESHUAR;
     }
 
@@ -70,11 +77,16 @@ public class Receta {
         gjendja = teGjithaPlote ? GjendjaRecetes.E_DHENE_PLOTESISHT : GjendjaRecetes.E_DHENE_PJESERISHT;
     }
 
+    public boolean eshteESkaduar() {
+        return LocalDateTime.now().isAfter(vlefshmeriaDeri);
+    }
+
     public Long getId() { return id; }
     public Long getIdPacienti() { return idPacienti; }
     public Long getIdMjeku() { return idMjeku; }
     public Long getIdVizite() { return idVizite; }
     public LocalDateTime getDataOra() { return dataOra; }
+    public LocalDateTime getVlefshmeriaDeri() { return vlefshmeriaDeri; }
     public GjendjaRecetes getGjendja() { return gjendja; }
     public List<RreshtiIRecetes> getRreshtat() { return List.copyOf(rreshtat); }
 }

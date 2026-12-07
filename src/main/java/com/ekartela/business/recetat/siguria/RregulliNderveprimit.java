@@ -7,7 +7,7 @@ import com.ekartela.business.recetat.model.Receta;
 import com.ekartela.business.recetat.model.RreshtiIRecetes;
 import com.ekartela.data.recetat.NderveprimiBarnaveRepository;
 import java.util.List;
-import java.util.Optional;
+import java.util.ArrayList;
 import org.springframework.stereotype.Component;
 
 @Component
@@ -20,7 +20,8 @@ public class RregulliNderveprimit implements RregulliISigurise {
     }
 
     @Override
-    public Optional<ParalajmerimiRecetes> vlereso(Receta r, KontekstKlinik k) {
+    public List<ParalajmerimiRecetes> vlereso(Receta r, KontekstKlinik k) {
+        List<ParalajmerimiRecetes> gjetjet = new ArrayList<>();
         List<RreshtiIRecetes> rreshtat = r.getRreshtat();
         List<NderveprimiBarnave> tegjitha = nderveprimet.findAll();
         for (int i = 0; i < rreshtat.size(); i++) {
@@ -29,11 +30,11 @@ public class RregulliNderveprimit implements RregulliISigurise {
                     if (n.perfshin(rreshtat.get(i).getIlaci(), rreshtat.get(j).getIlaci())) {
                         String mesazhi = "Nderveprim mes " + rreshtat.get(i).getIlaci().getEmri()
                                 + " dhe " + rreshtat.get(j).getIlaci().getEmri() + ": " + n.getPershkrimi();
-                        return Optional.of(ParalajmerimiFactory.ngaNderveprimi(r, n, mesazhi));
+                        gjetjet.add(ParalajmerimiFactory.ngaNderveprimi(r, n, mesazhi));
                     }
                 }
             }
         }
-        return Optional.empty();
+        return gjetjet;
     }
 }

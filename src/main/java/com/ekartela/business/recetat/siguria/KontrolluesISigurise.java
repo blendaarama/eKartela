@@ -5,7 +5,6 @@ import com.ekartela.business.recetat.model.ParalajmerimiRecetes;
 import com.ekartela.business.recetat.model.Receta;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 import org.springframework.stereotype.Component;
 
 @Component
@@ -24,8 +23,7 @@ public class KontrolluesISigurise {
         }
         List<ParalajmerimiRecetes> paralajmerimet = new ArrayList<>();
         for (RregulliISigurise rregulli : rregullat) {
-            Optional<ParalajmerimiRecetes> p = rregulli.vlereso(r, k);
-            p.ifPresent(paralajmerimet::add);
+            paralajmerimet.addAll(rregulli.vlereso(r, k));
         }
         return paralajmerimet;
     }

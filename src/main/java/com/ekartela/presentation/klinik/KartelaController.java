@@ -1,9 +1,9 @@
 package com.ekartela.presentation.klinik;
 
 import com.ekartela.business.klinik.api.KontekstiKerkuesit;
-import com.ekartela.business.klinik.model.Vizita;
-import com.ekartela.business.klinik.service.Historiku;
 import com.ekartela.business.klinik.service.KartelaService;
+import com.ekartela.presentation.klinik.KlinikPamje.HistorikuPamje;
+import com.ekartela.presentation.klinik.KlinikPamje.VizitaPamje;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -23,13 +23,13 @@ public class KartelaController {
     }
 
     @PostMapping("/vizitat")
-    public Vizita regjistroVizite(@RequestBody VizitaDto dto) {
-        return kartelaService.regjistroVizite(dto);
+    public VizitaPamje regjistroVizite(@RequestBody VizitaDto dto) {
+        return VizitaPamje.nga(kartelaService.regjistroVizite(dto));
     }
 
     @PostMapping("/vizitat/{idVizite}/diagnozat")
-    public Vizita regjistroDiagnoze(@PathVariable Long idVizite, @RequestBody DiagnozaDto dto) {
-        return kartelaService.regjistroDiagnoze(idVizite, dto);
+    public VizitaPamje regjistroDiagnoze(@PathVariable Long idVizite, @RequestBody DiagnozaDto dto) {
+        return VizitaPamje.nga(kartelaService.regjistroDiagnoze(idVizite, dto));
     }
 
     @PostMapping("/pacientet/{idPacienti}/te-dhena")
@@ -38,19 +38,19 @@ public class KartelaController {
     }
 
     @PostMapping("/vizitat/{idVizite}/mbyll")
-    public Vizita mbyllVizite(@PathVariable Long idVizite, @RequestParam Long idMjeku) {
-        return kartelaService.mbyllVizite(idVizite, idMjeku);
+    public VizitaPamje mbyllVizite(@PathVariable Long idVizite, @RequestParam Long idMjeku) {
+        return VizitaPamje.nga(kartelaService.mbyllVizite(idVizite, idMjeku));
     }
 
     @PostMapping("/vizitat/{idVizite}/korrigjime")
-    public Vizita shtoKorrigjim(@PathVariable Long idVizite, @RequestParam Long idMjeku,
-                                @RequestBody KorrigjimDto dto) {
-        return kartelaService.shtoKorrigjim(idVizite, idMjeku, dto.arsyeja(), dto.tekstiIRi());
+    public VizitaPamje shtoKorrigjim(@PathVariable Long idVizite, @RequestParam Long idMjeku,
+                                     @RequestBody KorrigjimDto dto) {
+        return VizitaPamje.nga(kartelaService.shtoKorrigjim(idVizite, idMjeku, dto.arsyeja(), dto.tekstiIRi()));
     }
 
     @GetMapping("/pacientet/{idPacienti}/historiku")
-    public Historiku merrHistorikun(@PathVariable Long idPacienti, @RequestParam Long idMjeku,
-                                    @RequestParam String arsyeja) {
-        return kartelaService.merrHistorikun(idPacienti, new KontekstiKerkuesit(idMjeku, arsyeja));
+    public HistorikuPamje merrHistorikun(@PathVariable Long idPacienti, @RequestParam Long idMjeku,
+                                         @RequestParam String arsyeja) {
+        return HistorikuPamje.nga(kartelaService.merrHistorikun(idPacienti, new KontekstiKerkuesit(idMjeku, arsyeja)));
     }
 }

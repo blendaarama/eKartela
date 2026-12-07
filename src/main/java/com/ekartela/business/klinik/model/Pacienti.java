@@ -45,7 +45,15 @@ public class Pacienti {
         this.telefoni = telefoni;
     }
 
-    public void shtoAlergji(Alergjia a) { alergjite.add(a); }
+    // e njejta alergji nuk regjistrohet dy here te i njejti pacient
+    public void shtoAlergji(Alergjia a) {
+        for (Alergjia ekzistuese : alergjite) {
+            if (ekzistuese.getSubstanca().equalsIgnoreCase(a.getSubstanca().trim())) {
+                throw new IllegalStateException("Alergjia ndaj " + a.getSubstanca() + " ekziston tashme.");
+            }
+        }
+        alergjite.add(a);
+    }
     public void shtoVaksine(Vaksina v) { vaksinat.add(v); }
 
     public Long getId() { return id; }

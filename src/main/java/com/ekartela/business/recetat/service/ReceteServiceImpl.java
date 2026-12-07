@@ -98,6 +98,9 @@ public class ReceteServiceImpl implements ReceteService, ReceteSummaryApi {
         if (receta.getGjendja() == GjendjaRecetes.E_ANULUAR || !receta.eshteEVlefshme()) {
             throw new IllegalStateException("Receta nuk eshte e vlefshme per dhenie.");
         }
+        if (receta.eshteESkaduar()) {
+            throw new IllegalStateException("Receta ka skaduar.");
+        }
         for (ParalajmerimiRecetes p : paralajmerimiRepository.findByRecetaId(receta.getId())) {
             if (p.getVendimi() != Vendimi.VAZHDON) {
                 throw new IllegalStateException("Receta ka paralajmerim pa vendim VAZHDON.");
