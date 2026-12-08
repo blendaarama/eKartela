@@ -36,8 +36,10 @@ Këto pjesë nuk zëvendësojnë modulet individuale:
 
 | Dokumenti | Vendndodhja |
 |---|---|
-| Modeli konceptual dhe SAD | `docs/` |
-| DDD | `docs/` _(në vazhdim)_ |
+| Modeli konceptual, SAD dhe DDD (dokumenti i plotë) | `docs/eKartela Dokumentim.docx` |
+| Diagramet e modelit konceptual | `docs/Modeli Konceptual/` |
+| Diagramet e SAD-it | `docs/SAD/` |
+| Diagramet e DDD-së | `docs/DDD/` |
 | Kodi | `src/` |
 
 ## Si niset projekti
@@ -52,7 +54,7 @@ export JAVA_HOME=$(/usr/libexec/java_home -v 21)
 
 Faqja demo hapet te http://localhost:8080. Baza e të dhënave është H2 në memorie, dhe të dhënat testuese krijohen automatikisht kur niset aplikacioni. Nëse porti 8080 është i zënë: `lsof -ti :8080 | xargs kill`.
 
-Faqja ka katër skeda sipas rolit (Mjeku, Barnatorja, Pacienti, Shëndeti publik). Është vetëm klient demo i shtresës `presentation`; nuk llogaritet si modul.
+Faqja e kalon rrjedhën hap pas hapi sipas rolit (Mjeku dhe Barnatorja): alergjia, vizita, receta me kontrollin e sigurisë, dhënia e ilaçit, diagnoza dhe korrigjimi, dhe historiku i pacientit. Është vetëm klient demo i shtresës `presentation`; nuk llogaritet si modul.
 
 ## Struktura e paketave
 
