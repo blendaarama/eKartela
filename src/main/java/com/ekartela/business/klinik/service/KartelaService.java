@@ -22,8 +22,4 @@ public interface KartelaService {
     Vizita shtoKorrigjim(Long idVizite, Long idMjeku, String arsyeja, String tekstiIRi);
 
     Historiku merrHistorikun(Long idPacienti, KontekstiKerkuesit kontekstiKerkuesit);
-
-    Historiku merrKartelenEPacientit(Long idPacienti);
-
-    StatistikaKlinike statistikaKlinike();
 }

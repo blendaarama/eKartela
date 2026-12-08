@@ -1,6 +1,5 @@
 package com.ekartela.business.klinik.service;
 
-import com.ekartela.business.klinik.model.GjendjaVizites;
 import com.ekartela.business.klinik.api.KontekstKlinik;
 import com.ekartela.business.klinik.api.KontekstKlinikApi;
 import com.ekartela.business.klinik.api.KontekstiKerkuesit;
@@ -143,24 +142,6 @@ public class KartelaServiceImpl implements KartelaService, KontekstKlinikApi {
         }
         regjistroQasjen(pacienti, mjeku, "MERR_HISTORIKUN", kerkuesi.arsyeja());
         return new Historiku(idPacienti, vizitat, pacienti.getAlergjite(), pacienti.getVaksinat(), recetat);
-    }
-
-    // pacienti e sheh vetem kartelen e vet, pa shenim qasjeje te mjekut
-    @Override
-    public Historiku merrKartelenEPacientit(Long idPacienti) {
-        Pacienti pacienti = gjejPacientin(idPacienti);
-        List<Vizita> vizitat = vizitaRepository.findByPacientiIdOrderByDataOraDesc(idPacienti);
-        List<ReceteSummary> recetat = new ArrayList<>();
-        for (Vizita v : vizitat) {
-            recetat.addAll(receteSummaryApi.merrPermbledhjeRecete(v.getId()));
-        }
-        return new Historiku(idPacienti, vizitat, pacienti.getAlergjite(), pacienti.getVaksinat(), recetat);
-    }
-
-    @Override
-    public StatistikaKlinike statistikaKlinike() {
-        return new StatistikaKlinike(pacientiRepository.count(), vizitaRepository.count(),
-                vizitaRepository.countByGjendja(GjendjaVizites.E_MBYLLUR));
     }
 
         // e perdor moduli i Recetave

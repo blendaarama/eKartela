@@ -1,6 +1,5 @@
 package com.ekartela.presentation.recetat;
 
-import com.ekartela.business.recetat.service.StatistikaRecetave;
 import com.ekartela.presentation.recetat.RecetatPamje.IlaciPamje;
 import com.ekartela.business.recetat.service.KerkesaRecete;
 import com.ekartela.business.recetat.service.KontekstiFarmacistit;
@@ -34,11 +33,6 @@ public class ReceteController {
     @PostMapping("/ilacet")
     public IlaciPamje regjistroIlac(@RequestBody IlaciDto dto) {
         return IlaciPamje.nga(receteService.regjistroIlac(dto.emri(), dto.substancaAktive(), dto.forma()));
-    }
-
-    @GetMapping("/statistika")
-    public StatistikaRecetave statistika() {
-        return receteService.statistikaRecetave();
     }
 
     @PostMapping("/kontrollo")

@@ -149,17 +149,6 @@ public class ReceteServiceImpl implements ReceteService, ReceteSummaryApi {
                 .toList();
     }
 
-    @Override
-    public StatistikaRecetave statistikaRecetave() {
-        List<ParalajmerimiRecetes> paralajmerimet = paralajmerimiRepository.findAll();
-        return new StatistikaRecetave(receteRepository.count(),
-                paralajmerimet.stream().filter(p -> "ALERGJI".equals(p.getLloji())).count(),
-                paralajmerimet.stream().filter(p -> "NDERVEPRIM".equals(p.getLloji())).count(),
-                paralajmerimet.stream().filter(p -> p.getVendimi() == Vendimi.VAZHDON).count(),
-                paralajmerimet.stream().filter(p -> p.getVendimi() == Vendimi.NDRYSHON).count(),
-                paralajmerimet.stream().filter(p -> p.getVendimi() == Vendimi.ANULON).count());
-    }
-
     // vendimet e mjekut per paralajmerimet e recetes, p.sh. "NDRYSHON"
     private String vendimetEMjekut(Receta r) {
         return paralajmerimiRepository.findByRecetaId(r.getId()).stream()
