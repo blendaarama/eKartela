@@ -1,6 +1,6 @@
 package com.ekartela.business.klinik.service;
 
-import com.ekartela.presentation.klinik.PacientiDto;
+import com.ekartela.business.klinik.model.GjendjaVizites;
 import com.ekartela.business.klinik.api.KontekstKlinik;
 import com.ekartela.business.klinik.api.KontekstKlinikApi;
 import com.ekartela.business.klinik.api.KontekstiKerkuesit;
@@ -20,9 +20,6 @@ import com.ekartela.data.klinik.MjekuRepository;
 import com.ekartela.data.klinik.PacientiRepository;
 import com.ekartela.data.klinik.ShenimiIQasjesRepository;
 import com.ekartela.data.klinik.VizitaRepository;
-import com.ekartela.presentation.klinik.DiagnozaDto;
-import com.ekartela.presentation.klinik.TeDhenatDto;
-import com.ekartela.presentation.klinik.VizitaDto;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.NoSuchElementException;
@@ -57,18 +54,18 @@ public class KartelaServiceImpl implements KartelaService, KontekstKlinikApi {
 
         // kontrollon qe pacienti, mjeku dhe institucioni ekzistojne
     @Override
-    public Pacienti regjistroPacient(PacientiDto dto) {
-        if (dto.emri() == null || dto.emri().isBlank() || dto.mbiemri() == null || dto.mbiemri().isBlank()) {
+    public Pacienti regjistroPacient(KerkesaPacienti kerkesa) {
+        if (kerkesa.emri() == null || kerkesa.emri().isBlank() || kerkesa.mbiemri() == null || kerkesa.mbiemri().isBlank()) {
             throw new IllegalArgumentException("Emri dhe mbiemri i pacientit jane te detyrueshem.");
         }
-        if (dto.numriPersonal() == null || dto.numriPersonal().isBlank()) {
+        if (kerkesa.numriPersonal() == null || kerkesa.numriPersonal().isBlank()) {
             throw new IllegalArgumentException("Numri personal eshte i detyrueshem.");
         }
-        if (pacientiRepository.existsByNumriPersonal(dto.numriPersonal().trim())) {
+        if (pacientiRepository.existsByNumriPersonal(kerkesa.numriPersonal().trim())) {
             throw new IllegalStateException("Ekziston pacient me kete numer personal.");
         }
-        return pacientiRepository.save(new Pacienti(dto.numriPersonal().trim(), dto.emri().trim(),
-                dto.mbiemri().trim(), dto.dataLindjes(), dto.gjinia(), dto.telefoni()));
+        return pacientiRepository.save(new Pacienti(kerkesa.numriPersonal().trim(), kerkesa.emri().trim(),
+                kerkesa.mbiemri().trim(), kerkesa.dataLindjes(), kerkesa.gjinia(), kerkesa.telefoni()));
     }
 
     @Override
@@ -77,28 +74,28 @@ public class KartelaServiceImpl implements KartelaService, KontekstKlinikApi {
     }
 
     @Override
-    public Vizita regjistroVizite(VizitaDto dto) {
-        Pacienti pacienti = gjejPacientin(dto.idPacienti());
-        Mjeku mjeku = gjejMjekun(dto.idMjeku());
-        Institucioni institucioni = institucioniRepository.findById(dto.idInstitucioni())
+    public Vizita regjistroVizite(KerkesaVizite kerkesa) {
+        Pacienti pacienti = gjejPacientin(kerkesa.idPacienti());
+        Mjeku mjeku = gjejMjekun(kerkesa.idMjeku());
+        Institucioni institucioni = institucioniRepository.findById(kerkesa.idInstitucioni())
                 .orElseThrow(() -> new NoSuchElementException("Institucioni nuk ekziston."));
-        if (dto.arsyeja() == null || dto.arsyeja().isBlank()) {
+        if (kerkesa.arsyeja() == null || kerkesa.arsyeja().isBlank()) {
             throw new IllegalArgumentException("Arsyeja e vizitës është e detyrueshme.");
         }
-        Vizita vizita = new Vizita(pacienti, mjeku, institucioni, dto.arsyeja(), dto.shenimiKlinik());
+        Vizita vizita = new Vizita(pacienti, mjeku, institucioni, kerkesa.arsyeja(), kerkesa.shenimiKlinik());
         return vizitaRepository.save(vizita);
     }
 
         @Override
-    public Vizita regjistroDiagnoze(Long idVizite, DiagnozaDto dto) {
+    public Vizita regjistroDiagnoze(Long idVizite, KerkesaDiagnoze kerkesa) {
         Vizita vizita = gjejVizite(idVizite);
-        vizita.shtoDiagnoze(new Diagnoza(dto.kodiICD10(), dto.pershkrimi(), dto.statusi(),
+        vizita.shtoDiagnoze(new Diagnoza(kerkesa.kodiICD10(), kerkesa.pershkrimi(), kerkesa.statusi(),
                 java.time.LocalDate.now()));
         return vizitaRepository.save(vizita);
     }
 
         @Override
-    public void regjistroAlergjiOseVaksine(Long idPacienti, TeDhenatDto t) {
+    public void regjistroAlergjiOseVaksine(Long idPacienti, KerkesaTeDhenash t) {
         Pacienti pacienti = gjejPacientin(idPacienti);
         if ("ALERGJI".equalsIgnoreCase(t.lloji())) {
             if (t.substanca() == null || t.substanca().isBlank()) {
@@ -146,6 +143,24 @@ public class KartelaServiceImpl implements KartelaService, KontekstKlinikApi {
         }
         regjistroQasjen(pacienti, mjeku, "MERR_HISTORIKUN", kerkuesi.arsyeja());
         return new Historiku(idPacienti, vizitat, pacienti.getAlergjite(), pacienti.getVaksinat(), recetat);
+    }
+
+    // pacienti e sheh vetem kartelen e vet, pa shenim qasjeje te mjekut
+    @Override
+    public Historiku merrKartelenEPacientit(Long idPacienti) {
+        Pacienti pacienti = gjejPacientin(idPacienti);
+        List<Vizita> vizitat = vizitaRepository.findByPacientiIdOrderByDataOraDesc(idPacienti);
+        List<ReceteSummary> recetat = new ArrayList<>();
+        for (Vizita v : vizitat) {
+            recetat.addAll(receteSummaryApi.merrPermbledhjeRecete(v.getId()));
+        }
+        return new Historiku(idPacienti, vizitat, pacienti.getAlergjite(), pacienti.getVaksinat(), recetat);
+    }
+
+    @Override
+    public StatistikaKlinike statistikaKlinike() {
+        return new StatistikaKlinike(pacientiRepository.count(), vizitaRepository.count(),
+                vizitaRepository.countByGjendja(GjendjaVizites.E_MBYLLUR));
     }
 
         // e perdor moduli i Recetave

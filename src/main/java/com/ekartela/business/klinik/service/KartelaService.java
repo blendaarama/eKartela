@@ -2,28 +2,28 @@ package com.ekartela.business.klinik.service;
 
 import java.util.List;
 import com.ekartela.business.klinik.model.Pacienti;
-import com.ekartela.presentation.klinik.PacientiDto;
 import com.ekartela.business.klinik.api.KontekstiKerkuesit;
 import com.ekartela.business.klinik.model.Vizita;
-import com.ekartela.presentation.klinik.DiagnozaDto;
-import com.ekartela.presentation.klinik.TeDhenatDto;
-import com.ekartela.presentation.klinik.VizitaDto;
 
 public interface KartelaService {
 
-    Pacienti regjistroPacient(PacientiDto pacientiDto);
+    Pacienti regjistroPacient(KerkesaPacienti kerkesa);
 
     List<Pacienti> listoPacientet();
 
-    Vizita regjistroVizite(VizitaDto vizitaDto);
+    Vizita regjistroVizite(KerkesaVizite kerkesa);
 
-    Vizita regjistroDiagnoze(Long idVizite, DiagnozaDto diagnozaDto);
+    Vizita regjistroDiagnoze(Long idVizite, KerkesaDiagnoze kerkesa);
 
-    void regjistroAlergjiOseVaksine(Long idPacienti, TeDhenatDto teDhenat);
+    void regjistroAlergjiOseVaksine(Long idPacienti, KerkesaTeDhenash teDhenat);
 
     Vizita mbyllVizite(Long idVizite, Long idMjeku);
 
     Vizita shtoKorrigjim(Long idVizite, Long idMjeku, String arsyeja, String tekstiIRi);
 
     Historiku merrHistorikun(Long idPacienti, KontekstiKerkuesit kontekstiKerkuesit);
+
+    Historiku merrKartelenEPacientit(Long idPacienti);
+
+    StatistikaKlinike statistikaKlinike();
 }

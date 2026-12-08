@@ -1,5 +1,6 @@
 package com.ekartela.presentation.klinik;
 
+import com.ekartela.business.klinik.service.StatistikaKlinike;
 import java.util.List;
 import com.ekartela.presentation.klinik.KlinikPamje.PacientiPamje;
 import com.ekartela.business.klinik.api.KontekstiKerkuesit;
@@ -31,22 +32,32 @@ public class KartelaController {
 
     @PostMapping("/pacientet")
     public PacientiPamje regjistroPacient(@RequestBody PacientiDto dto) {
-        return PacientiPamje.nga(kartelaService.regjistroPacient(dto));
+        return PacientiPamje.nga(kartelaService.regjistroPacient(dto.neKerkese()));
+    }
+
+    @GetMapping("/pacientet/{idPacienti}/kartela")
+    public HistorikuPamje kartelaEPacientit(@PathVariable Long idPacienti) {
+        return HistorikuPamje.nga(kartelaService.merrKartelenEPacientit(idPacienti));
+    }
+
+    @GetMapping("/statistika")
+    public StatistikaKlinike statistika() {
+        return kartelaService.statistikaKlinike();
     }
 
     @PostMapping("/vizitat")
     public VizitaPamje regjistroVizite(@RequestBody VizitaDto dto) {
-        return VizitaPamje.nga(kartelaService.regjistroVizite(dto));
+        return VizitaPamje.nga(kartelaService.regjistroVizite(dto.neKerkese()));
     }
 
     @PostMapping("/vizitat/{idVizite}/diagnozat")
     public VizitaPamje regjistroDiagnoze(@PathVariable Long idVizite, @RequestBody DiagnozaDto dto) {
-        return VizitaPamje.nga(kartelaService.regjistroDiagnoze(idVizite, dto));
+        return VizitaPamje.nga(kartelaService.regjistroDiagnoze(idVizite, dto.neKerkese()));
     }
 
     @PostMapping("/pacientet/{idPacienti}/te-dhena")
     public void regjistroAlergjiOseVaksine(@PathVariable Long idPacienti, @RequestBody TeDhenatDto dto) {
-        kartelaService.regjistroAlergjiOseVaksine(idPacienti, dto);
+        kartelaService.regjistroAlergjiOseVaksine(idPacienti, dto.neKerkese());
     }
 
     @PostMapping("/vizitat/{idVizite}/mbyll")

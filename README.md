@@ -11,9 +11,11 @@ eKartela është një sistem për kartela shëndetësore elektronike. Ai lidh pa
 
 | Anëtari | Moduli | Klasat (nga modeli konceptual) | Paketat |
 |---|---|---|---|
-| Blenda Rama | **Moduli i Kartelës Klinike** | Vizita, Diagnoza, Alergjia, Vaksina, Korrigjimi, ShenimiIQasjes | _do të plotësohen pas DDD_ |
-| Blenda Rama | **Moduli i Recetave dhe Sigurisë së Barnave** | Receta, RreshtiIRecetes, Ilaci, NderveprimiBarnave, ParalajmerimiRecetes, Dhenia, Barnatorja | _do të plotësohen pas DDD_ |
+| Blenda Rama | **Moduli i Kartelës Klinike** | Vizita, Diagnoza, Alergjia, Vaksina, Korrigjimi, ShenimiIQasjes | `presentation/klinik`, `business/klinik` (`model`, `service`, `api`), `data/klinik` |
+| Blenda Rama | **Moduli i Recetave dhe Sigurisë së Barnave** | Receta, RreshtiIRecetes, Ilaci, NderveprimiBarnave, ParalajmerimiRecetes, Dhenia, Barnatorja | `presentation/recetat`, `business/recetat` (`model`, `service`, `api`, `siguria`), `data/recetat` |
 
+
+> **Shënim:** projekti është individual. Grupi kishte dy anëtarë, por anëtarja tjetër u hoq nga projekti dhe kjo është konfirmuar nga ligjëruesja. Të dy modulet i ka zhvilluar Blenda Rama.
 
 ### Puna e përbashkët
 
@@ -36,4 +38,47 @@ Këto pjesë nuk zëvendësojnë modulet individuale:
 |---|---|
 | Modeli konceptual dhe SAD | `docs/` |
 | DDD | `docs/` _(në vazhdim)_ |
-| Kodi | `src/` _(në vazhdim)_ |
+| Kodi | `src/` |
+
+## Si niset projekti
+
+Nevojitet Java 21.
+
+```
+export JAVA_HOME=$(/usr/libexec/java_home -v 21)
+./gradlew build
+./gradlew bootRun
+```
+
+Faqja demo hapet te http://localhost:8080. Baza e të dhënave është H2 në memorie, dhe të dhënat testuese krijohen automatikisht kur niset aplikacioni. Nëse porti 8080 është i zënë: `lsof -ti :8080 | xargs kill`.
+
+Faqja ka katër skeda sipas rolit (Mjeku, Barnatorja, Pacienti, Shëndeti publik). Është vetëm klient demo i shtresës `presentation`; nuk llogaritet si modul.
+
+## Struktura e paketave
+
+```
+com.ekartela
+├── presentation/
+│   ├── klinik/      kontrollori dhe DTO-t e Kartelës Klinike
+│   └── recetat/     kontrollori dhe DTO-t e Recetave
+├── business/
+│   ├── klinik/      model, service, api (KontekstKlinikApi)
+│   └── recetat/     model, service, api (ReceteSummaryApi), siguria (rregullat)
+├── data/
+│   ├── klinik/      repozitoret JPA
+│   └── recetat/     repozitoret JPA
+└── config/          të dhënat testuese
+```
+
+Rregulli i varësive: një shtresë thërret vetëm shtresën poshtë saj. Dy modulet komunikojnë vetëm përmes paketave `api`, dhe Receta e lidh Klinikun vetëm me identifikues (idPacienti, idMjeku, idVizite, idAlergjia).
+
+## Modelet e projektimit (design patterns)
+
+| Modeli | Ku është në kod |
+|---|---|
+| **Strategy** | `RregulliISigurise` me `RregulliAlergjise` dhe `RregulliNderveprimit`, të përdorura nga `KontrolluesISigurise` (`business/recetat/siguria`) |
+| **Factory** | `ParalajmerimiFactory` (`ngaAlergjia`, `ngaNderveprimi`) në `business/recetat/siguria` |
+
+## Testet
+
+`./gradlew build` ekzekuton edhe testet automatike: rregullat e alergjisë, ndërveprimi, skadimi i recetës, dhënia, vizita dhe korrigjimi, dhe rrjedha e plotë mes dy moduleve.

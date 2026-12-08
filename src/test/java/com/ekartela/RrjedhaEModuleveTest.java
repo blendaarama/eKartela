@@ -23,8 +23,8 @@ import com.ekartela.data.klinik.MjekuRepository;
 import com.ekartela.data.klinik.PacientiRepository;
 import com.ekartela.data.recetat.BarnatorjaRepository;
 import com.ekartela.data.recetat.IlaciRepository;
-import com.ekartela.presentation.klinik.TeDhenatDto;
-import com.ekartela.presentation.klinik.VizitaDto;
+import com.ekartela.business.klinik.service.KerkesaTeDhenash;
+import com.ekartela.business.klinik.service.KerkesaVizite;
 import java.time.LocalDateTime;
 import java.util.List;
 import org.junit.jupiter.api.Test;
@@ -51,7 +51,7 @@ class RrjedhaEModuleveTest {
 
     private Vizita vizitaERe(Pacienti p, Mjeku m) {
         Institucioni i = institucionet.findAll().get(0);
-        return kartela.regjistroVizite(new VizitaDto(p.getId(), m.getId(), i.getId(), "kontroll", ""));
+        return kartela.regjistroVizite(new KerkesaVizite(p.getId(), m.getId(), i.getId(), "kontroll", ""));
     }
 
     private RezultatiKontrollit kontrollo(Pacienti p, Mjeku m, Vizita v, String... ilacet) {
@@ -65,7 +65,7 @@ class RrjedhaEModuleveTest {
         Pacienti p = pacientet.findAll().get(0);
         Mjeku m = mjeket.findAll().get(0);
         kartela.regjistroAlergjiOseVaksine(p.getId(),
-                new TeDhenatDto("ALERGJI", "Penicilina", "e larte", "skuqje", "aktive", null, null, null, null));
+                new KerkesaTeDhenash("ALERGJI", "Penicilina", "e larte", "skuqje", "aktive", null, null, null, null));
         Vizita v = vizitaERe(p, m);
 
         RezultatiKontrollit r = kontrollo(p, m, v, "Amoksicilin");

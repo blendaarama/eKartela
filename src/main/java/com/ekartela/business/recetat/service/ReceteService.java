@@ -18,5 +18,7 @@ public interface ReceteService {
 
     Receta regjistroDhenie(Long idRreshti, Long idBarnatore, int sasia, LocalDateTime dataOra);
 
+    StatistikaRecetave statistikaRecetave();
+
     Receta shqyrtoRecete(Long idRecete, KontekstiFarmacistit kontekstiFarmacistit);
 }

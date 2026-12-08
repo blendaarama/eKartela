@@ -7,8 +7,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import com.ekartela.business.klinik.model.Pacienti;
 import com.ekartela.business.klinik.service.KartelaService;
 import com.ekartela.business.recetat.service.ReceteService;
-import com.ekartela.presentation.klinik.PacientiDto;
-import com.ekartela.presentation.klinik.TeDhenatDto;
+import com.ekartela.business.klinik.service.KerkesaPacienti;
+import com.ekartela.business.klinik.service.KerkesaTeDhenash;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -23,7 +23,7 @@ class TeDhenatBazeTest {
     @Autowired ReceteService recete;
 
     private Pacienti pacientIRi(String nr) {
-        return kartela.regjistroPacient(new PacientiDto(nr, "Ana", "Test", null, "F", null));
+        return kartela.regjistroPacient(new KerkesaPacienti(nr, "Ana", "Test", null, "F", null));
     }
 
     @Test
@@ -41,13 +41,13 @@ class TeDhenatBazeTest {
     @Test
     void pacientiPaEmerKerkonEmer() {
         assertThrows(IllegalArgumentException.class,
-                () -> kartela.regjistroPacient(new PacientiDto("2000000003", " ", "Test", null, null, null)));
+                () -> kartela.regjistroPacient(new KerkesaPacienti("2000000003", " ", "Test", null, null, null)));
     }
 
     @Test
     void alergjiaNukRegjistrohetDyHere() {
         Pacienti p = pacientIRi("2000000004");
-        TeDhenatDto alergji = new TeDhenatDto("ALERGJI", "Penicilina", "e larte", "skuqje", "aktive",
+        KerkesaTeDhenash alergji = new KerkesaTeDhenash("ALERGJI", "Penicilina", "e larte", "skuqje", "aktive",
                 null, null, null, null);
         kartela.regjistroAlergjiOseVaksine(p.getId(), alergji);
         assertThrows(IllegalStateException.class, () -> kartela.regjistroAlergjiOseVaksine(p.getId(), alergji));
@@ -57,7 +57,7 @@ class TeDhenatBazeTest {
     void hapesiratNeFundHiqen() {
         Pacienti p = pacientIRi("2000000005");
         kartela.regjistroAlergjiOseVaksine(p.getId(),
-                new TeDhenatDto("ALERGJI", "Penicilina ", "e larte", "skuqje", "aktive", null, null, null, null));
+                new KerkesaTeDhenash("ALERGJI", "Penicilina ", "e larte", "skuqje", "aktive", null, null, null, null));
         assertEquals("Penicilina", kartela.listoPacientet().stream()
                 .filter(x -> x.getId().equals(p.getId())).findFirst().orElseThrow()
                 .getAlergjite().get(0).getSubstanca());

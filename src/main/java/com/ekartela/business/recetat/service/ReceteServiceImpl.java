@@ -144,7 +144,29 @@ public class ReceteServiceImpl implements ReceteService, ReceteSummaryApi {
     @Transactional(readOnly = true)
     public List<ReceteSummary> merrPermbledhjeRecete(Long idVizite) {
         return receteRepository.findByIdVizite(idVizite).stream()
-                .map(r -> new ReceteSummary(r.getId(), r.getIdVizite(), r.getGjendja().name(), r.getDataOra()))
+                .map(r -> new ReceteSummary(r.getId(), r.getIdVizite(), r.getGjendja().name(), r.getDataOra(),
+                        vendimetEMjekut(r)))
                 .toList();
+    }
+
+    @Override
+    public StatistikaRecetave statistikaRecetave() {
+        List<ParalajmerimiRecetes> paralajmerimet = paralajmerimiRepository.findAll();
+        return new StatistikaRecetave(receteRepository.count(),
+                paralajmerimet.stream().filter(p -> "ALERGJI".equals(p.getLloji())).count(),
+                paralajmerimet.stream().filter(p -> "NDERVEPRIM".equals(p.getLloji())).count(),
+                paralajmerimet.stream().filter(p -> p.getVendimi() == Vendimi.VAZHDON).count(),
+                paralajmerimet.stream().filter(p -> p.getVendimi() == Vendimi.NDRYSHON).count(),
+                paralajmerimet.stream().filter(p -> p.getVendimi() == Vendimi.ANULON).count());
+    }
+
+    // vendimet e mjekut per paralajmerimet e recetes, p.sh. "NDRYSHON"
+    private String vendimetEMjekut(Receta r) {
+        return paralajmerimiRepository.findByRecetaId(r.getId()).stream()
+                .map(ParalajmerimiRecetes::getVendimi)
+                .filter(v -> v != null)
+                .map(Vendimi::name)
+                .distinct()
+                .collect(java.util.stream.Collectors.joining(", "));
     }
 }

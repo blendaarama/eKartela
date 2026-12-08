@@ -38,6 +38,9 @@ public class RreshtiIRecetes {
         if (sasia <= 0) {
             throw new IllegalArgumentException("Sasia duhet te jete pozitive.");
         }
+        if (doza == null || doza.isBlank()) {
+            throw new IllegalArgumentException("Doza eshte e detyrueshme.");
+        }
         this.ilaci = ilaci;
         this.doza = doza;
         this.sasia = sasia;
