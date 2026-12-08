@@ -17,7 +17,7 @@ public class RregulliAlergjise implements RregulliISigurise {
         for (RreshtiIRecetes rreshti : r.getRreshtat()) {
             String substanca = rreshti.getIlaci().getSubstancaAktive();
             for (KontekstKlinik.AlergjiaPamje alergjia : k.alergjite()) {
-                if (substanca != null && substanca.equalsIgnoreCase(alergjia.substanca())) {
+                if (substanca != null && substanca.trim().equalsIgnoreCase(alergjia.substanca().trim())) {
                     String mesazhi = "Pacienti eshte alergjik ndaj " + alergjia.substanca()
                             + " (ilaci " + rreshti.getIlaci().getEmri() + ")";
                     gjetjet.add(ParalajmerimiFactory.ngaAlergjia(r, alergjia.id(), mesazhi));

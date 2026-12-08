@@ -1,5 +1,6 @@
 package com.ekartela.presentation.recetat;
 
+import com.ekartela.presentation.recetat.RecetatPamje.IlaciPamje;
 import com.ekartela.business.recetat.service.KerkesaRecete;
 import com.ekartela.business.recetat.service.KontekstiFarmacistit;
 import com.ekartela.business.recetat.service.ReceteService;
@@ -22,6 +23,16 @@ public class ReceteController {
 
     public ReceteController(ReceteService receteService) {
         this.receteService = receteService;
+    }
+
+    @GetMapping("/ilacet")
+    public List<IlaciPamje> listoIlacet() {
+        return receteService.listoIlacet().stream().map(IlaciPamje::nga).toList();
+    }
+
+    @PostMapping("/ilacet")
+    public IlaciPamje regjistroIlac(@RequestBody IlaciDto dto) {
+        return IlaciPamje.nga(receteService.regjistroIlac(dto.emri(), dto.substancaAktive(), dto.forma()));
     }
 
     @PostMapping("/kontrollo")

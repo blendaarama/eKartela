@@ -49,6 +49,22 @@ public class ReceteServiceImpl implements ReceteService, ReceteSummaryApi {
         this.kontekstKlinikApi = kontekstKlinikApi;
     }
 
+    @Override
+    public Ilaci regjistroIlac(String emri, String substancaAktive, String forma) {
+        if (emri == null || emri.isBlank() || substancaAktive == null || substancaAktive.isBlank()) {
+            throw new IllegalArgumentException("Emri dhe substanca aktive jane te detyrueshme.");
+        }
+        if (ilaciRepository.existsByEmriIgnoreCase(emri.trim())) {
+            throw new IllegalStateException("Ilaci " + emri.trim() + " ekziston tashme.");
+        }
+        return ilaciRepository.save(new Ilaci(emri.trim(), substancaAktive.trim(), forma));
+    }
+
+    @Override
+    public List<Ilaci> listoIlacet() {
+        return ilaciRepository.findAll();
+    }
+
     // merr kontekstin nga moduli Klinik, krijon receten dhe e kontrollon me rregullat
     @Override
     public RezultatiKontrollit kontrolloRecete(KerkesaRecete k) {

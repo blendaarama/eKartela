@@ -51,11 +51,32 @@
 <body>
 <header>
   <h1>eKartela</h1>
-  <p>Kartela shëndetësore dixhitale me kontroll sigurie për recetat. Pacienti në demo: Pacient Test (id 1). Ndiq kartat nga lart poshtë.</p>
+  <p>Kartela shëndetësore dixhitale me kontroll sigurie për recetat. Zgjidh pacientin në kartën 0, pastaj ndiq kartat nga lart poshtë.</p>
 </header>
 
 <div class="faqja">
   <div class="majtas">
+
+    <div class="karta">
+      <span class="roli">Të dhëna bazë</span>
+      <h2>0. Pacienti dhe ilaçet</h2>
+      <p class="shpjegim">Zgjidh me cilin pacient po punon. Mund të shtosh edhe pacientë ose ilaçe të rinj.</p>
+      <label>Pacienti</label>
+      <select id="zgjedhPacientin"></select>
+      <div class="rresht">
+        <div><label>Emri</label><input type="text" id="pnEmri"></div>
+        <div><label>Mbiemri</label><input type="text" id="pnMbiemri"></div>
+        <div><label>Numri personal</label><input type="text" id="pnNumri"></div>
+      </div>
+      <button id="btnPacient" class="dytesor">Shto pacient</button>
+      <div class="rresht">
+        <div><label>Emri i ilaçit</label><input type="text" id="inEmri"></div>
+        <div><label>Substanca aktive</label><input type="text" id="inSubstanca"></div>
+        <div><label>Forma</label><input type="text" id="inForma" value="tableta"></div>
+      </div>
+      <button id="btnIlac" class="dytesor">Shto ilaç</button>
+      <div id="rezBaze"></div>
+    </div>
 
     <div class="karta">
       <span class="roli">Mjeku · Kartela Klinike</span>
@@ -85,9 +106,7 @@
       <span class="roli">Mjeku · Recetat dhe Siguria e Barnave</span>
       <h2>3. Shkruaj recetën</h2>
       <p class="shpjegim">Zgjidh ilaçet. Sistemi kontrollon automatikisht për alergji dhe ndërveprime. Provo Amoksicilin (përmban Penicilinë) ose Ibuprofen me Aspirin.</p>
-      <div class="ilace"><input type="checkbox" id="il1"><label for="il1" style="margin:0">Amoksicilin</label> sasia <input type="number" id="sa1" value="10" min="1"></div>
-      <div class="ilace"><input type="checkbox" id="il2"><label for="il2" style="margin:0">Ibuprofen</label> sasia <input type="number" id="sa2" value="10" min="1"></div>
-      <div class="ilace"><input type="checkbox" id="il3"><label for="il3" style="margin:0">Aspirin</label> sasia <input type="number" id="sa3" value="10" min="1"></div>
+      <div id="listaIlaceve"></div>
       <button id="btnRecete">Kontrollo dhe ruaj recetën</button>
       <div id="rezRecete"></div>
     </div>
@@ -135,7 +154,7 @@
 
 <script>
 var s = { vizita: null, receta: null, paralajmerimet: [], vendimet: {} };
-var ilacet = [{ id: 1, emri: 'Amoksicilin' }, { id: 2, emri: 'Ibuprofen' }, { id: 3, emri: 'Aspirin' }];
+var ilacet = [];
 
 function $(id) { return document.getElementById(id); }
 function esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -170,13 +189,13 @@ function kuti(klasa, html) { return '<div class="kuti ' + klasa + '">' + html + 
 
 /* 1. alergjia */
 $('btnAlergji').onclick = function () {
-  api('POST', '/api/klinik/pacientet/1/te-dhena', {
+  api('POST', '/api/klinik/pacientet/' + idPacienti() + '/te-dhena', {
     lloji: 'ALERGJI', substanca: $('alSubstanca').value, ashpersia: $('alAshpersia').value,
     reaksioni: $('alReaksioni').value, statusi: 'aktive'
   }).then(function (r) {
     if (r.ok) {
       $('rezAlergji').innerHTML = kuti('ok', 'Alergjia ndaj ' + esc($('alSubstanca').value) + ' u regjistrua.');
-      ditar('Kartela Klinike', 'u ruajt alergjia ndaj ' + $('alSubstanca').value + ' te pacienti 1', true);
+      ditar('Kartela Klinike', 'u ruajt alergjia ndaj ' + $('alSubstanca').value + ' te pacienti ' + idPacienti(), true);
     } else {
       $('rezAlergji').innerHTML = kuti('gabim', esc(mesazhGabimi(r)));
       ditar('Kartela Klinike', 'alergjia nuk u ruajt: ' + mesazhGabimi(r), false);
@@ -196,7 +215,7 @@ function shfaqVizite(v, vendi) {
   $(vendi).innerHTML = kuti('ok', html);
 }
 $('btnVizite').onclick = function () {
-  api('POST', '/api/klinik/vizitat', { idPacienti: 1, idMjeku: 1, idInstitucioni: 1, arsyeja: $('vizArsyeja').value }).then(function (r) {
+  api('POST', '/api/klinik/vizitat', { idPacienti: idPacienti(), idMjeku: 1, idInstitucioni: 1, arsyeja: $('vizArsyeja').value }).then(function (r) {
     if (r.ok) {
       s.vizita = r.json; s.receta = null; s.paralajmerimet = []; s.vendimet = {};
       shfaqVizite(r.json, 'rezVizite');
@@ -248,7 +267,7 @@ $('btnRecete').onclick = function () {
   var rreshtat = [];
   ilacet.forEach(function (i) { if ($('il' + i.id).checked) { rreshtat.push({ idIlaci: i.id, doza: '1x3', sasia: parseInt($('sa' + i.id).value, 10) || 1 }); } });
   if (!rreshtat.length) { $('rezRecete').innerHTML = kuti('gabim', 'Zgjidh të paktën një ilaç.'); return; }
-  api('POST', '/api/recetat/kontrollo', { idPacienti: 1, idMjeku: 1, idVizite: s.vizita.id, rreshtat: rreshtat }).then(function (r) {
+  api('POST', '/api/recetat/kontrollo', { idPacienti: idPacienti(), idMjeku: 1, idVizite: s.vizita.id, rreshtat: rreshtat }).then(function (r) {
     if (r.ok) {
       s.receta = r.json.receta; s.paralajmerimet = r.json.paralajmerimet; s.vendimet = {};
       shfaqRezultatin();
@@ -329,7 +348,7 @@ $('btnKorrigjim').onclick = function () {
 
 /* 6. historiku */
 $('btnHistoriku').onclick = function () {
-  api('GET', '/api/klinik/pacientet/1/historiku?idMjeku=1&arsyeja=shfaqje').then(function (r) {
+  api('GET', '/api/klinik/pacientet/' + idPacienti() + '/historiku?idMjeku=1&arsyeja=shfaqje').then(function (r) {
     if (!r.ok) { $('rezHistoriku').innerHTML = kuti('gabim', esc(mesazhGabimi(r))); ditar('Kartela Klinike', mesazhGabimi(r), false); return; }
     var j = r.json;
     var h = '<h3 style="margin-top:12px">Alergjitë</h3>';
@@ -346,6 +365,66 @@ $('btnHistoriku').onclick = function () {
     ditar('Kartela Klinike', 'historiku u mblodh; përmbledhjet e recetave u morën nga moduli i Recetave; qasja u regjistrua', true);
   });
 };
+/* 0. pacienti dhe ilacet */
+function idPacienti() { return $('zgjedhPacientin').value; }
+
+function ngarkoPacientet(zgjidhId) {
+  return api('GET', '/api/klinik/pacientet').then(function (r) {
+    if (!r.ok) { return; }
+    $('zgjedhPacientin').innerHTML = r.json.map(function (p) {
+      return '<option value="' + p.id + '">' + esc(p.emri + ' ' + p.mbiemri) + ' (nr. ' + esc(p.numriPersonal) + ')</option>';
+    }).join('');
+    if (zgjidhId) { $('zgjedhPacientin').value = zgjidhId; }
+  });
+}
+
+function ngarkoIlacet() {
+  return api('GET', '/api/recetat/ilacet').then(function (r) {
+    if (!r.ok) { return; }
+    ilacet = r.json;
+    $('listaIlaceve').innerHTML = ilacet.map(function (i) {
+      return '<div class="ilace"><input type="checkbox" id="il' + i.id + '"><label for="il' + i.id + '" style="margin:0">' +
+        esc(i.emri) + ' <span class="bosh">(' + esc(i.substancaAktive) + ')</span></label> sasia <input type="number" id="sa' + i.id + '" value="10" min="1"></div>';
+    }).join('');
+  });
+}
+
+// kur ndryshon pacienti, fillojme nga e para
+$('zgjedhPacientin').onchange = function () {
+  s = { vizita: null, receta: null, paralajmerimet: [], vendimet: {} };
+  ['rezAlergji', 'rezVizite', 'rezRecete', 'rezVizita2', 'rezHistoriku'].forEach(function (id) { $(id).innerHTML = ''; });
+  $('rezDhenie').innerHTML = '<span class="bosh">Fillimisht shkruaj një recetë (karta 3).</span>';
+  ditar('Kartela Klinike', 'u zgjodh pacienti nr. ' + idPacienti(), true);
+};
+
+$('btnPacient').onclick = function () {
+  api('POST', '/api/klinik/pacientet', { numriPersonal: $('pnNumri').value, emri: $('pnEmri').value, mbiemri: $('pnMbiemri').value }).then(function (r) {
+    if (r.ok) {
+      $('rezBaze').innerHTML = kuti('ok', 'Pacienti ' + esc(r.json.emri + ' ' + r.json.mbiemri) + ' u shtua.');
+      ditar('Kartela Klinike', 'u shtua pacienti ' + r.json.emri + ' ' + r.json.mbiemri, true);
+      ngarkoPacientet(r.json.id).then(function () { $('zgjedhPacientin').onchange(); });
+    } else {
+      $('rezBaze').innerHTML = kuti('gabim', esc(mesazhGabimi(r)));
+      ditar('Kartela Klinike', 'pacienti nuk u shtua: ' + mesazhGabimi(r), false);
+    }
+  });
+};
+
+$('btnIlac').onclick = function () {
+  api('POST', '/api/recetat/ilacet', { emri: $('inEmri').value, substancaAktive: $('inSubstanca').value, forma: $('inForma').value }).then(function (r) {
+    if (r.ok) {
+      $('rezBaze').innerHTML = kuti('ok', 'Ilaçi ' + esc(r.json.emri) + ' u shtua.');
+      ditar('Recetat', 'u shtua ilaçi ' + r.json.emri, true);
+      ngarkoIlacet();
+    } else {
+      $('rezBaze').innerHTML = kuti('gabim', esc(mesazhGabimi(r)));
+      ditar('Recetat', 'ilaçi nuk u shtua: ' + mesazhGabimi(r), false);
+    }
+  });
+};
+
+ngarkoPacientet();
+ngarkoIlacet();
 </script>
 </body>
 </html>

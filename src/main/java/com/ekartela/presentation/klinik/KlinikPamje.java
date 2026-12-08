@@ -1,5 +1,6 @@
 package com.ekartela.presentation.klinik;
 
+import com.ekartela.business.klinik.model.Pacienti;
 import com.ekartela.business.klinik.model.Alergjia;
 import com.ekartela.business.klinik.model.Diagnoza;
 import com.ekartela.business.klinik.model.Korrigjimi;
@@ -15,6 +16,12 @@ import java.util.List;
 public final class KlinikPamje {
 
     private KlinikPamje() { }
+
+    public record PacientiPamje(Long id, String numriPersonal, String emri, String mbiemri) {
+        static PacientiPamje nga(Pacienti p) {
+            return new PacientiPamje(p.getId(), p.getNumriPersonal(), p.getEmri(), p.getMbiemri());
+        }
+    }
 
     public record DiagnozaPamje(String kodiICD10, String pershkrimi, String statusi) {
         static DiagnozaPamje nga(Diagnoza d) {

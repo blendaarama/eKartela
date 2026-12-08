@@ -1,5 +1,6 @@
 package com.ekartela.presentation.recetat;
 
+import com.ekartela.business.recetat.model.Ilaci;
 import com.ekartela.business.recetat.model.Dhenia;
 import com.ekartela.business.recetat.model.ParalajmerimiRecetes;
 import com.ekartela.business.recetat.model.Receta;
@@ -10,6 +11,12 @@ import java.util.List;
 
 // pergjigjet e modulit Recetat: vetem ate qe i duhet klientit
 public final class RecetatPamje {
+
+    public record IlaciPamje(Long id, String emri, String substancaAktive, String forma) {
+        static IlaciPamje nga(Ilaci i) {
+            return new IlaciPamje(i.getId(), i.getEmri(), i.getSubstancaAktive(), i.getForma());
+        }
+    }
 
     private RecetatPamje() { }
 

@@ -1,5 +1,7 @@
 package com.ekartela.presentation.klinik;
 
+import java.util.List;
+import com.ekartela.presentation.klinik.KlinikPamje.PacientiPamje;
 import com.ekartela.business.klinik.api.KontekstiKerkuesit;
 import com.ekartela.business.klinik.service.KartelaService;
 import com.ekartela.presentation.klinik.KlinikPamje.HistorikuPamje;
@@ -20,6 +22,16 @@ public class KartelaController {
 
     public KartelaController(KartelaService kartelaService) {
         this.kartelaService = kartelaService;
+    }
+
+    @GetMapping("/pacientet")
+    public List<PacientiPamje> listoPacientet() {
+        return kartelaService.listoPacientet().stream().map(PacientiPamje::nga).toList();
+    }
+
+    @PostMapping("/pacientet")
+    public PacientiPamje regjistroPacient(@RequestBody PacientiDto dto) {
+        return PacientiPamje.nga(kartelaService.regjistroPacient(dto));
     }
 
     @PostMapping("/vizitat")

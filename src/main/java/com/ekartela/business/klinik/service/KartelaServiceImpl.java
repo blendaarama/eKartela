@@ -1,5 +1,6 @@
 package com.ekartela.business.klinik.service;
 
+import com.ekartela.presentation.klinik.PacientiDto;
 import com.ekartela.business.klinik.api.KontekstKlinik;
 import com.ekartela.business.klinik.api.KontekstKlinikApi;
 import com.ekartela.business.klinik.api.KontekstiKerkuesit;
@@ -56,6 +57,26 @@ public class KartelaServiceImpl implements KartelaService, KontekstKlinikApi {
 
         // kontrollon qe pacienti, mjeku dhe institucioni ekzistojne
     @Override
+    public Pacienti regjistroPacient(PacientiDto dto) {
+        if (dto.emri() == null || dto.emri().isBlank() || dto.mbiemri() == null || dto.mbiemri().isBlank()) {
+            throw new IllegalArgumentException("Emri dhe mbiemri i pacientit jane te detyrueshem.");
+        }
+        if (dto.numriPersonal() == null || dto.numriPersonal().isBlank()) {
+            throw new IllegalArgumentException("Numri personal eshte i detyrueshem.");
+        }
+        if (pacientiRepository.existsByNumriPersonal(dto.numriPersonal().trim())) {
+            throw new IllegalStateException("Ekziston pacient me kete numer personal.");
+        }
+        return pacientiRepository.save(new Pacienti(dto.numriPersonal().trim(), dto.emri().trim(),
+                dto.mbiemri().trim(), dto.dataLindjes(), dto.gjinia(), dto.telefoni()));
+    }
+
+    @Override
+    public List<Pacienti> listoPacientet() {
+        return pacientiRepository.findAll();
+    }
+
+    @Override
     public Vizita regjistroVizite(VizitaDto dto) {
         Pacienti pacienti = gjejPacientin(dto.idPacienti());
         Mjeku mjeku = gjejMjekun(dto.idMjeku());
@@ -83,7 +104,7 @@ public class KartelaServiceImpl implements KartelaService, KontekstKlinikApi {
             if (t.substanca() == null || t.substanca().isBlank()) {
                 throw new IllegalArgumentException("Substanca e alergjisë është e detyrueshme.");
             }
-            pacienti.shtoAlergji(new Alergjia(t.substanca(), t.ashpersia(), t.reaksioni(), t.statusi()));
+            pacienti.shtoAlergji(new Alergjia(t.substanca().trim(), t.ashpersia(), t.reaksioni(), t.statusi()));
         } else if ("VAKSINE".equalsIgnoreCase(t.lloji())) {
             if (t.llojiVaksines() == null || t.llojiVaksines().isBlank()) {
                 throw new IllegalArgumentException("Lloji i vaksinës është i detyrueshëm.");

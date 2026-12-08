@@ -1,10 +1,16 @@
 package com.ekartela.business.recetat.service;
 
+import java.util.List;
+import com.ekartela.business.recetat.model.Ilaci;
 import com.ekartela.business.recetat.model.Receta;
 import com.ekartela.business.recetat.model.Vendimi;
 import java.time.LocalDateTime;
 
 public interface ReceteService {
+
+    Ilaci regjistroIlac(String emri, String substancaAktive, String forma);
+
+    List<Ilaci> listoIlacet();
 
     RezultatiKontrollit kontrolloRecete(KerkesaRecete kerkesa);
 
