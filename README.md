@@ -14,12 +14,7 @@ eKartela është një sistem për kartela shëndetësore elektronike. Ai lidh pa
 | Blenda Rama | **Moduli i Kartelës Klinike** | Vizita, Diagnoza, Alergjia, Vaksina, Korrigjimi, ShenimiIQasjes | `presentation/klinik`, `business/klinik` (`model`, `service`, `api`), `data/klinik` |
 | Blenda Rama | **Moduli i Recetave dhe Sigurisë së Barnave** | Receta, RreshtiIRecetes, Ilaci, NderveprimiBarnave, ParalajmerimiRecetes, Dhenia, Barnatorja | `presentation/recetat`, `business/recetat` (`model`, `service`, `api`, `siguria`), `data/recetat` |
 
-
-> **Shënim:** projekti është individual. Grupi kishte dy anëtarë, por anëtarja tjetër u hoq nga projekti dhe kjo është konfirmuar nga ligjëruesja. Të dy modulet i ka zhvilluar Blenda Rama.
-
-### Puna e përbashkët
-
-Këto pjesë nuk zëvendësojnë modulet individuale:
+### Puna
 
 | Pjesa | Përshkrimi |
 |---|---|
@@ -73,13 +68,6 @@ com.ekartela
 ```
 
 Rregulli i varësive: një shtresë thërret vetëm shtresën poshtë saj. Dy modulet komunikojnë vetëm përmes paketave `api`, dhe Receta e lidh Klinikun vetëm me identifikues (idPacienti, idMjeku, idVizite, idAlergjia).
-
-## Modelet e projektimit (design patterns)
-
-| Modeli | Ku është në kod |
-|---|---|
-| **Strategy** | `RregulliISigurise` me `RregulliAlergjise` dhe `RregulliNderveprimit`, të përdorura nga `KontrolluesISigurise` (`business/recetat/siguria`) |
-| **Factory** | `ParalajmerimiFactory` (`ngaAlergjia`, `ngaNderveprimi`) në `business/recetat/siguria` |
 
 ## Testet
 
