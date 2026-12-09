@@ -47,7 +47,7 @@ export JAVA_HOME=$(/usr/libexec/java_home -v 21)
 ./gradlew bootRun
 ```
 
-Faqja demo hapet te http://localhost:8080. Baza e të dhënave është H2 në memorie, dhe të dhënat testuese krijohen automatikisht kur niset aplikacioni. Nëse porti 8080 është i zënë: `lsof -ti :8080 | xargs kill`.
+Faqja demo hapet te http://localhost:8080. Baza e të dhënave është H2 në memorie, dhe të dhënat testuese krijohen automatikisht kur niset aplikacioni. 
 
 Faqja e kalon rrjedhën hap pas hapi sipas rolit (Mjeku dhe Barnatorja): alergjia, vizita, receta me kontrollin e sigurisë, dhënia e ilaçit, diagnoza dhe korrigjimi, dhe historiku i pacientit. Është vetëm klient demo i shtresës `presentation`; nuk llogaritet si modul.
 
