@@ -156,7 +156,7 @@ public class KartelaServiceImpl implements KartelaService, KontekstKlinikApi {
         List<String> diagnozat = vizita.getDiagnozat().stream()
                 .map(d -> d.getKodiICD10() + " - " + d.getPershkrimi()).toList();
         List<KontekstKlinik.AlergjiaPamje> alergjite = pacienti.getAlergjite().stream()
-                .map(a -> new KontekstKlinik.AlergjiaPamje(a.getId(), a.getSubstanca(), a.getAshpersia()))
+                .map(a -> new KontekstKlinik.AlergjiaPamje(a.getId(), a.getSubstanca(), a.getAshpersia(), a.getReaksioni()))
                 .toList();
         regjistroQasjen(pacienti, mjeku, "MERR_KONTEKSTIN_KLINIK", kerkuesi.arsyeja());
         return new KontekstKlinik(idPacienti, idVizite, vizita.getGjendja(), diagnozat, alergjite);

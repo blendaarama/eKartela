@@ -37,30 +37,33 @@ class RregulliAlergjiseTest {
     @Test
     void substancaQePerputhetDonParalajmerim() {
         List<ParalajmerimiRecetes> p = rregulli.vlereso(recete(amoksicilin),
-                konteksti(new AlergjiaPamje(5L, "Penicilina", "e larte")));
+                konteksti(new AlergjiaPamje(5L, "Penicilina", "e larte", "skuqje")));
         assertEquals(1, p.size());
         assertEquals("ALERGJI", p.get(0).getLloji());
+        // mesazhi tregon edhe ashpersine dhe reaksionin
+        assertTrue(p.get(0).getMesazhi().contains("ashpersia: e larte"));
+        assertTrue(p.get(0).getMesazhi().contains("reaksioni: skuqje"));
     }
 
     @Test
     void substancaTjeterNukDonParalajmerim() {
         List<ParalajmerimiRecetes> p = rregulli.vlereso(recete(ibuprofen),
-                konteksti(new AlergjiaPamje(5L, "Penicilina", "e larte")));
+                konteksti(new AlergjiaPamje(5L, "Penicilina", "e larte", "skuqje")));
         assertTrue(p.isEmpty());
     }
 
     @Test
     void shkronjatEMedhaDheHapesiratNukJaneProblem() {
         List<ParalajmerimiRecetes> p = rregulli.vlereso(recete(amoksicilin),
-                konteksti(new AlergjiaPamje(5L, " PENICILINA ", "e larte")));
+                konteksti(new AlergjiaPamje(5L, " PENICILINA ", "e larte", "skuqje")));
         assertEquals(1, p.size());
     }
 
     @Test
     void dyAlergjiDyIlaceDyParalajmerime() {
         List<ParalajmerimiRecetes> p = rregulli.vlereso(recete(amoksicilin, ibuprofen),
-                konteksti(new AlergjiaPamje(5L, "Penicilina", "e larte"),
-                        new AlergjiaPamje(6L, "Ibuprofen", "mesatare")));
+                konteksti(new AlergjiaPamje(5L, "Penicilina", "e larte", "skuqje"),
+                        new AlergjiaPamje(6L, "Ibuprofen", "mesatare", "dhimbje")));
         assertEquals(2, p.size());
     }
 
