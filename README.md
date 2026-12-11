@@ -18,7 +18,7 @@ Pjesë e përbashkët janë modeli konceptual me 16 klasat (bashkë me Pacienti,
 
 ## Modulet dhe bashkëpunimi
 
-Kartela Klinike i jep modulit tjetër gjendjen e vizitës, diagnozën dhe alergjitë përmes `merrKontekstinKlinik`. Nga moduli i Recetave i merr recetat përmes `merrPermbledhjeRecete`.
+Kartela Klinike i jep modulit tjetër gjendjen e vizitës, diagnozën dhe alergjitë përmes merrKontekstinKlinik. Nga moduli i Recetave i merr recetat përmes merrPermbledhjeRecete.
 
 Moduli i Recetave e kontrollon recetën për alergji dhe ndërveprime, e ruan paralajmërimin dhe vendimin e mjekut, dhe e regjistron dhënien e barit.
 
