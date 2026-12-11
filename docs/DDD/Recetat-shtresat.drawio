@@ -5,22 +5,25 @@
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
         <mxCell id="XzMmytoISMG_UIsJAEZl-1" parent="1" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=26;fillColor=none;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;strokeColor=default;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;fontFamily=Helvetica;fontSize=12;fontColor=default;" value="ReceteController" vertex="1">
-          <mxGeometry height="142" width="270" x="40" y="70" as="geometry" />
+          <mxGeometry height="156" width="380" x="40" y="70" as="geometry" />
         </mxCell>
         <mxCell id="XzMmytoISMG_UIsJAEZl-2" parent="XzMmytoISMG_UIsJAEZl-1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fontColor=default;" value="+kontrolloRecete(KerkesaReceteDto)" vertex="1">
-          <mxGeometry height="26" width="270" y="26" as="geometry" />
+          <mxGeometry height="26" width="380" y="26" as="geometry" />
         </mxCell>
         <mxCell id="XzMmytoISMG_UIsJAEZl-3" parent="XzMmytoISMG_UIsJAEZl-1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fontColor=default;" value="+regjistroVendim(Long idParalajmerimi, VendimiDto)" vertex="1">
-          <mxGeometry height="38" width="270" y="52" as="geometry" />
+          <mxGeometry height="26" width="380" y="52" as="geometry" />
         </mxCell>
         <mxCell id="XzMmytoISMG_UIsJAEZl-4" parent="XzMmytoISMG_UIsJAEZl-1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fontColor=default;" value="+regjistroDhenie(DhenieDto)" vertex="1">
-          <mxGeometry height="26" width="270" y="90" as="geometry" />
+          <mxGeometry height="26" width="380" y="78" as="geometry" />
         </mxCell>
-        <mxCell id="XzMmytoISMG_UIsJAEZl-5" parent="XzMmytoISMG_UIsJAEZl-1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fontColor=default;" value="+shqyrtoRecete(Long idRecete)" vertex="1">
-          <mxGeometry height="26" width="270" y="116" as="geometry" />
+        <mxCell id="XzMmytoISMG_UIsJAEZl-5" parent="XzMmytoISMG_UIsJAEZl-1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fontColor=default;" value="+shqyrtoRecete(Long idRecete, Long idBarnatore)" vertex="1">
+          <mxGeometry height="26" width="380" y="104" as="geometry" />
         </mxCell>
-        <mxCell id="XzMmytoISMG_UIsJAEZl-6" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;strokeColor=default;spacingLeft=4;spacingRight=4;fontFamily=Helvetica;fontSize=12;fontColor=default;fillColor=none;gradientColor=none;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;&amp;lt;&amp;lt;Interface&amp;gt;&amp;gt;&lt;/i&gt;&lt;br&gt;&lt;b&gt;ReceteService&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+kontrolloRecete(KerkesaRecete)&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+regjistroVendim(Long idParalajmerimi, Vendimi vendimi, String arsyeja)&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+regjistroDhenie(Long idRreshti, Long idBarnatore, int sasia, LocalDateTime dataOra)&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+shqyrtoRecete(Long idRecete, KontekstiFarmacistit)&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;br&gt;&lt;/p&gt;" vertex="1">
-          <mxGeometry height="120" width="410" x="140" y="270" as="geometry" />
+        <mxCell id="XzMmytoISMG_UIsJAEZl-1-ndrysho" parent="XzMmytoISMG_UIsJAEZl-1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fontColor=default;" value="+ndryshoRecete(Long idParalajmerimi, NdryshimDto)" vertex="1">
+          <mxGeometry height="26" width="380" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="XzMmytoISMG_UIsJAEZl-6" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;strokeColor=default;spacingLeft=4;spacingRight=4;fontFamily=Helvetica;fontSize=12;fontColor=default;fillColor=none;gradientColor=none;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;&amp;lt;&amp;lt;Interface&amp;gt;&amp;gt;&lt;/i&gt;&lt;br&gt;&lt;b&gt;ReceteService&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+kontrolloRecete(KerkesaRecete)&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+regjistroVendim(Long idParalajmerimi, Vendimi vendimi, String arsyeja)&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ndryshoRecete(Long idParalajmerimi, List&amp;lt;KerkesaRecete.Rresht&amp;gt; rreshtatERinj)&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+regjistroDhenie(Long idRreshti, Long idBarnatore, int sasia, LocalDateTime dataOra)&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+shqyrtoRecete(Long idRecete, KontekstiFarmacistit)&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;br&gt;&lt;/p&gt;" vertex="1">
+          <mxGeometry height="130" width="540" x="120" y="270" as="geometry" />
         </mxCell>
         <mxCell id="XzMmytoISMG_UIsJAEZl-32" edge="1" parent="1" source="XzMmytoISMG_UIsJAEZl-7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.25;entryDx=0;entryDy=0;fontFamily=Helvetica;fontSize=12;fontColor=default;endArrow=block;endFill=0;dashed=1;" target="XzMmytoISMG_UIsJAEZl-31">
           <mxGeometry relative="1" as="geometry" />
@@ -68,7 +71,7 @@
         <mxCell id="XzMmytoISMG_UIsJAEZl-36" edge="1" parent="1" source="XzMmytoISMG_UIsJAEZl-7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.414;entryY=0.05;entryDx=0;entryDy=0;entryPerimeter=0;fontFamily=Helvetica;fontSize=12;fontColor=default;endArrow=open;endFill=0;" target="XzMmytoISMG_UIsJAEZl-16">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="XzMmytoISMG_UIsJAEZl-37" edge="1" parent="1" source="XzMmytoISMG_UIsJAEZl-7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.618;entryY=1.011;entryDx=0;entryDy=0;entryPerimeter=0;fontFamily=Helvetica;fontSize=12;fontColor=default;dashed=1;endArrow=block;endFill=0;" target="XzMmytoISMG_UIsJAEZl-6">
+        <mxCell id="XzMmytoISMG_UIsJAEZl-37" edge="1" parent="1" source="XzMmytoISMG_UIsJAEZl-7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.509;entryY=1;entryDx=0;entryDy=0;entryPerimeter=0;fontFamily=Helvetica;fontSize=12;fontColor=default;dashed=1;endArrow=block;endFill=0;" target="XzMmytoISMG_UIsJAEZl-6">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="XzMmytoISMG_UIsJAEZl-38" edge="1" parent="1" source="XzMmytoISMG_UIsJAEZl-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.135;entryY=-0.009;entryDx=0;entryDy=0;entryPerimeter=0;fontFamily=Helvetica;fontSize=12;fontColor=default;endArrow=open;endFill=0;" target="XzMmytoISMG_UIsJAEZl-6">
