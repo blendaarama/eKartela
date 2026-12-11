@@ -27,33 +27,8 @@ eKartela është një sistem për kartela shëndetësore elektronike. Ai lidh pa
 - **Moduli i Kartelës Klinike** ofron `merrKontekstinKlinik` (gjendja e vizitës, diagnoza, alergjitë) dhe kërkon `merrPermbledhjeRecete` nga moduli tjetër.
 - **Moduli i Recetave dhe Sigurisë së Barnave** kontrollon recetën (alergji dhe ndërveprime), ruan paralajmërimin dhe vendimin e mjekut dhe regjistron dhënien.
 
-## Dokumentet
-
-| Dokumenti | Vendndodhja |
-|---|---|
-| Modeli konceptual, SAD dhe DDD (dokumenti i plotë) | `docs/eKartela Dokumentim.docx` |
-| Diagramet e modelit konceptual | `docs/Modeli Konceptual/` |
-| Diagramet e SAD-it | `docs/SAD/` |
-| Diagramet e DDD-së | `docs/DDD/` |
-| Kodi | `src/` |
-
-## Si niset projekti
-
-Nevojitet Java 21.
-
-```
-export JAVA_HOME=$(/usr/libexec/java_home -v 21)
-./gradlew build
-./gradlew bootRun
-```
-
-Faqja demo hapet te http://localhost:8080. Baza e të dhënave është H2 në memorie, dhe të dhënat testuese krijohen automatikisht kur niset aplikacioni. 
-
-Faqja e kalon rrjedhën hap pas hapi sipas rolit (Mjeku dhe Barnatorja): alergjia, vizita, receta me kontrollin e sigurisë, dhënia e ilaçit, diagnoza dhe korrigjimi, dhe historiku i pacientit. Është vetëm klient demo i shtresës `presentation`; nuk llogaritet si modul.
 
 ## Struktura e paketave
-
-```
 com.ekartela
 ├── presentation/
 │   ├── klinik/      kontrollori dhe DTO-t e Kartelës Klinike
@@ -65,10 +40,4 @@ com.ekartela
 │   ├── klinik/      repozitoret JPA
 │   └── recetat/     repozitoret JPA
 └── config/          të dhënat testuese
-```
 
-Rregulli i varësive: një shtresë thërret vetëm shtresën poshtë saj. Dy modulet komunikojnë vetëm përmes paketave `api`, dhe Receta e lidh Klinikun vetëm me identifikues (idPacienti, idMjeku, idVizite, idAlergjia).
-
-## Testet
-
-`./gradlew build` ekzekuton edhe testet automatike: rregullat e alergjisë, ndërveprimi, skadimi i recetës, dhënia, vizita dhe korrigjimi, dhe rrjedha e plotë mes dy moduleve.
