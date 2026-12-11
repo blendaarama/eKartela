@@ -1,43 +1,37 @@
 # eKartela
 
-Projekt në lëndën **Dizajni i Sistemit të Softuerit** (UBT, ligjëruese: Greta Ahma, PhD.can).
+Projekti për lëndën Dizajni i Sistemit të Softuerit në UBT (ligjëruese: Greta Ahma, PhD.can).
 
-eKartela është një sistem për kartela shëndetësore elektronike. Ai lidh pacientin me vizitat, diagnozat, alergjitë, vaksinat, recetat dhe dhënien e barnave, dhe kontrollon recetat për alergji dhe ndërveprime barnash.
+eKartela është sistem për kartela shëndetësore elektronike. Pacienti lidhet me vizitat, diagnozat, alergjitë, vaksinat, recetat dhe dhënien e barnave. Recetat kontrollohen për alergji dhe për ndërveprime mes barnave.
 
-**Teknologjia:** Java + Spring Boot  
-**Stili arkitekturor:** shtresor (prezantimi, logjika e biznesit, qasja në të dhëna), me dy module funksionale që kalojnë nëpër të tria shtresat.
+Teknologjia: Java dhe Spring Boot.
+Stili arkitekturor: me shtresa (prezantimi, logjika e biznesit, qasja në të dhëna). Dy modulet funksionale kalojnë nëpër të tria shtresat.
 
 ## Tabela e përgjegjësive
 
-| Anëtari | Moduli | Klasat (nga modeli konceptual) | Paketat |
+| Anëtari | Moduli | Klasat | Paketat |
 |---|---|---|---|
-| Blenda Rama | **Moduli i Kartelës Klinike** | Vizita, Diagnoza, Alergjia, Vaksina, Korrigjimi, ShenimiIQasjes | `presentation/klinik`, `business/klinik` (`model`, `service`, `api`), `data/klinik` |
-| Blenda Rama | **Moduli i Recetave dhe Sigurisë së Barnave** | Receta, RreshtiIRecetes, Ilaci, NderveprimiBarnave, ParalajmerimiRecetes, Dhenia, Barnatorja | `presentation/recetat`, `business/recetat` (`model`, `service`, `api`, `siguria`), `data/recetat` |
+| Blenda Rama | Kartela Klinike | Vizita, Diagnoza, Alergjia, Vaksina, Korrigjimi, ShenimiIQasjes | presentation/klinik, business/klinik, data/klinik |
+| Blenda Rama | Recetat dhe Siguria e Barnave | Receta, RreshtiIRecetes, Ilaci, NderveprimiBarnave, ParalajmerimiRecetes, Dhenia, Barnatorja | presentation/recetat, business/recetat, data/recetat |
 
-### Puna
-
-| Pjesa | Përshkrimi |
-|---|---|
-| Modeli konceptual | Të gjitha 16 klasat, përfshirë klasat e përbashkëta Pacienti, Mjeku dhe Institucioni |
-| Skeleti i arkitekturës | Shtresat dhe rregulli i varësive |
-| Konfigurimi i projektit | Spring Boot, baza e të dhënave |
+Pjesë e përbashkët janë modeli konceptual me 16 klasat (bashkë me Pacienti, Mjeku dhe Institucioni, që i përdorin të dy modulet), skeleti i shtresave me rregullin e varësive, dhe konfigurimi i Spring Boot-it dhe i bazës.
 
 ## Modulet dhe bashkëpunimi
 
-- **Moduli i Kartelës Klinike** ofron `merrKontekstinKlinik` (gjendja e vizitës, diagnoza, alergjitë) dhe kërkon `merrPermbledhjeRecete` nga moduli tjetër.
-- **Moduli i Recetave dhe Sigurisë së Barnave** kontrollon recetën (alergji dhe ndërveprime), ruan paralajmërimin dhe vendimin e mjekut dhe regjistron dhënien.
+Kartela Klinike i jep modulit tjetër gjendjen e vizitës, diagnozën dhe alergjitë përmes `merrKontekstinKlinik`. Nga moduli i Recetave i merr recetat përmes `merrPermbledhjeRecete`.
 
+Moduli i Recetave e kontrollon recetën për alergji dhe ndërveprime, e ruan paralajmërimin dhe vendimin e mjekut, dhe e regjistron dhënien e barit.
 
 ## Struktura e paketave
+
 com.ekartela
 ├── presentation/
 │   ├── klinik/      kontrollori dhe DTO-t e Kartelës Klinike
 │   └── recetat/     kontrollori dhe DTO-t e Recetave
 ├── business/
-│   ├── klinik/      model, service, api (KontekstKlinikApi)
-│   └── recetat/     model, service, api (ReceteSummaryApi), siguria (rregullat)
+│   ├── klinik/      model, service, api
+│   └── recetat/     model, service, api, siguria
 ├── data/
-│   ├── klinik/      repozitoret JPA
-│   └── recetat/     repozitoret JPA
+│   ├── klinik/      repository-t
+│   └── recetat/     repository-t
 └── config/          të dhënat testuese
-
