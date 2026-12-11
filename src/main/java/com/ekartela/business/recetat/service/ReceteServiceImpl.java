@@ -86,6 +86,11 @@ public class ReceteServiceImpl implements ReceteService, ReceteSummaryApi {
         receta = receteRepository.save(receta);
 
         List<ParalajmerimiRecetes> paralajmerimet = kontrolluesISigurise.kontrollo(receta, konteksti);
+        if (!paralajmerimet.isEmpty()) {
+            // me rrezik: receta pret vendimin e mjekut
+            receta.vendosNePritje();
+            receta = receteRepository.save(receta);
+        }
         paralajmerimiRepository.saveAll(paralajmerimet);
         return new RezultatiKontrollit(receta, paralajmerimet);
     }
@@ -102,6 +107,13 @@ public class ReceteServiceImpl implements ReceteService, ReceteSummaryApi {
         Receta receta = p.getReceta();
         if (vendimi == Vendimi.ANULON) {
             receta.anulo();
+        } else if (receta.getGjendja() == GjendjaRecetes.NE_PRITJE) {
+            // VAZHDON: receta leshohet kur nuk mbetet asnje paralajmerim pa vendim
+            boolean kaTePritura = paralajmerimiRepository.findByRecetaId(receta.getId()).stream()
+                    .anyMatch(x -> x.getVendimi() == null);
+            if (!kaTePritura) {
+                receta.lesho();
+            }
         }
         paralajmerimiRepository.save(p);
         return receteRepository.save(receta);
@@ -141,6 +153,12 @@ public class ReceteServiceImpl implements ReceteService, ReceteSummaryApi {
         receta.zevendesoRreshtat(teRinj);
         receta = receteRepository.save(receta);
         List<ParalajmerimiRecetes> paralajmerimet = kontrolluesISigurise.kontrollo(receta, konteksti);
+        if (paralajmerimet.isEmpty()) {
+            receta.lesho();
+        } else {
+            receta.vendosNePritje();
+        }
+        receta = receteRepository.save(receta);
         paralajmerimiRepository.saveAll(paralajmerimet);
         return new RezultatiKontrollit(receta, paralajmerimet);
     }
@@ -152,6 +170,9 @@ public class ReceteServiceImpl implements ReceteService, ReceteSummaryApi {
                 .orElseThrow(() -> new NoSuchElementException("Rreshti nuk ekziston."));
         Barnatorja barnatorja = barnatorjaRepository.findById(idBarnatore)
                 .orElseThrow(() -> new NoSuchElementException("Barnatorja nuk ekziston."));
+        if (receta.getGjendja() == GjendjaRecetes.NE_PRITJE) {
+            throw new IllegalStateException("Receta pret vendimin e mjekut.");
+        }
         if (receta.getGjendja() == GjendjaRecetes.E_ANULUAR || !receta.eshteEVlefshme()) {
             throw new IllegalStateException("Receta nuk eshte e vlefshme per dhenie.");
         }

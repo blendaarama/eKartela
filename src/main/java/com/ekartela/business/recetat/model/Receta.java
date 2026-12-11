@@ -59,16 +59,33 @@ public class Receta {
         rreshtat.add(r);
     }
 
-    // para-kusti: receta eshte E_LESHUAR dhe asnje rresht nuk eshte dhene; perdoret kur mjeku vendos NDRYSHON
+    // para-kusti: receta eshte NE_PRITJE ose E_LESHUAR dhe asnje rresht nuk eshte dhene; perdoret kur mjeku vendos NDRYSHON
     public void zevendesoRreshtat(List<RreshtiIRecetes> teRinj) {
-        if (gjendja != GjendjaRecetes.E_LESHUAR || rreshtat.stream().anyMatch(RreshtiIRecetes::ngaDhene)) {
-            throw new IllegalStateException("Receta ndryshohet vetem kur eshte E_LESHUAR dhe ende nuk eshte dhene.");
+        if ((gjendja != GjendjaRecetes.NE_PRITJE && gjendja != GjendjaRecetes.E_LESHUAR)
+                || rreshtat.stream().anyMatch(RreshtiIRecetes::ngaDhene)) {
+            throw new IllegalStateException("Receta ndryshohet vetem kur pret vendimin ose eshte E_LESHUAR dhe ende nuk eshte dhene.");
         }
         if (teRinj == null || teRinj.isEmpty()) {
             throw new IllegalArgumentException("Receta duhet te kete te pakten nje rresht.");
         }
         rreshtat.clear();
         rreshtat.addAll(teRinj);
+    }
+
+    // kontrolli gjeti rrezik: receta pret vendimin e mjekut
+    public void vendosNePritje() {
+        if (gjendja != GjendjaRecetes.E_LESHUAR && gjendja != GjendjaRecetes.NE_PRITJE) {
+            throw new IllegalStateException("Vetem receta e re mund te vihet ne pritje.");
+        }
+        gjendja = GjendjaRecetes.NE_PRITJE;
+    }
+
+    // mjeku vendosi VAZHDON per te gjitha paralajmerimet, ose kontrolli i ri nuk gjeti rrezik
+    public void lesho() {
+        if (gjendja != GjendjaRecetes.NE_PRITJE && gjendja != GjendjaRecetes.E_LESHUAR) {
+            throw new IllegalStateException("Vetem receta ne pritje mund te leshohet.");
+        }
+        gjendja = GjendjaRecetes.E_LESHUAR;
     }
 
     // para-kusti: receta nuk eshte E_PERFUNDUAR
@@ -80,7 +97,8 @@ public class Receta {
     }
 
     public boolean eshteEVlefshme() {
-        return gjendja != GjendjaRecetes.E_ANULUAR && gjendja != GjendjaRecetes.E_PERFUNDUAR;
+        return gjendja != GjendjaRecetes.E_ANULUAR && gjendja != GjendjaRecetes.E_PERFUNDUAR
+                && gjendja != GjendjaRecetes.NE_PRITJE;
     }
 
     // pas cdo dhenie, gjendja behet E_DHENE_PJESERISHT ose E_DHENE_PLOTESISHT

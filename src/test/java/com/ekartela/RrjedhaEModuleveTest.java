@@ -71,6 +71,7 @@ class RrjedhaEModuleveTest {
         RezultatiKontrollit r = kontrollo(p, m, v, "Amoksicilin");
         assertTrue(r.kaRrezik());
         assertEquals("ALERGJI", r.paralajmerimet().get(0).getLloji());
+        assertEquals(GjendjaRecetes.NE_PRITJE, r.receta().getGjendja());
 
         Long idRresht = r.receta().getRreshtat().get(0).getId();
         Long idParalajmerim = r.paralajmerimet().get(0).getId();
@@ -81,7 +82,8 @@ class RrjedhaEModuleveTest {
         assertThrows(IllegalArgumentException.class,
                 () -> recete.regjistroVendim(idParalajmerim, Vendimi.VAZHDON, ""));
 
-        recete.regjistroVendim(idParalajmerim, Vendimi.VAZHDON, "benefiti eshte me i madh");
+        Receta paVendimit = recete.regjistroVendim(idParalajmerim, Vendimi.VAZHDON, "benefiti eshte me i madh");
+        assertEquals(GjendjaRecetes.E_LESHUAR, paVendimit.getGjendja());
         Receta pas1 = recete.regjistroDhenie(idRresht, b.getId(), 5, LocalDateTime.now());
         assertEquals(GjendjaRecetes.E_DHENE_PJESERISHT, pas1.getGjendja());
         Receta pas2 = recete.regjistroDhenie(idRresht, b.getId(), 5, LocalDateTime.now());
@@ -110,6 +112,23 @@ class RrjedhaEModuleveTest {
         Vizita v = vizitaERe(p, m);
         RezultatiKontrollit r = kontrollo(p, m, v, "Ibuprofen");
         assertFalse(r.kaRrezik());
+        assertEquals(GjendjaRecetes.E_LESHUAR, r.receta().getGjendja());
+    }
+
+    @Test
+    void recetaMbetetNePritjeDerisaTeVendosenTeGjithaParalajmerimet() {
+        Pacienti p = pacientet.findAll().get(0);
+        Mjeku m = mjeket.findAll().get(0);
+        kartela.regjistroAlergjiOseVaksine(p.getId(),
+                new KerkesaTeDhenash("ALERGJI", "Penicilina", "e larte", "skuqje", "aktive", null, null, null, null));
+        Vizita v = vizitaERe(p, m);
+        RezultatiKontrollit r = kontrollo(p, m, v, "Amoksicilin", "Ibuprofen", "Aspirin");
+        assertEquals(2, r.paralajmerimet().size());
+
+        Receta pas1 = recete.regjistroVendim(r.paralajmerimet().get(0).getId(), Vendimi.VAZHDON, "arsye e pare");
+        assertEquals(GjendjaRecetes.NE_PRITJE, pas1.getGjendja());
+        Receta pas2 = recete.regjistroVendim(r.paralajmerimet().get(1).getId(), Vendimi.VAZHDON, "arsye e dyte");
+        assertEquals(GjendjaRecetes.E_LESHUAR, pas2.getGjendja());
     }
 
     @Test
@@ -159,10 +178,12 @@ class RrjedhaEModuleveTest {
         RezultatiKontrollit r2 = recete.ndryshoRecete(idParalajmerim, List.of(rresht("Ibuprofen"), rresht("Aspirin")));
         assertTrue(r2.kaRrezik());
         assertEquals(r.receta().getId(), r2.receta().getId());
+        assertEquals(GjendjaRecetes.NE_PRITJE, r2.receta().getGjendja());
 
         // ndryshim pa rrezik: dhenia lejohet
         RezultatiKontrollit r3 = recete.ndryshoRecete(r2.paralajmerimet().get(0).getId(), List.of(rresht("Ibuprofen")));
         assertFalse(r3.kaRrezik());
+        assertEquals(GjendjaRecetes.E_LESHUAR, r3.receta().getGjendja());
         Barnatorja b = barnatoret.findAll().get(0);
         Receta pas = recete.regjistroDhenie(r3.receta().getRreshtat().get(0).getId(), b.getId(), 5, LocalDateTime.now());
         assertEquals(GjendjaRecetes.E_DHENE_PJESERISHT, pas.getGjendja());

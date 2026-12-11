@@ -160,9 +160,9 @@ function $(id) { return document.getElementById(id); }
 function esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 function gjendjaVizites(g) { return g === 'NE_PROCES' ? 'Në proces' : g === 'E_MBYLLUR' ? 'E mbyllur' : g; }
 function gjendjaRecetes(g) {
-  return { E_LESHUAR: 'E lëshuar', E_DHENE_PJESERISHT: 'Dhënë pjesërisht', E_DHENE_PLOTESISHT: 'Dhënë plotësisht', E_ANULUAR: 'E anuluar', E_PERFUNDUAR: 'E përfunduar' }[g] || g;
+  return { E_LESHUAR: 'E lëshuar', NE_PRITJE: 'Pret vendimin e mjekut', E_DHENE_PJESERISHT: 'Dhënë pjesërisht', E_DHENE_PLOTESISHT: 'Dhënë plotësisht', E_ANULUAR: 'E anuluar', E_PERFUNDUAR: 'E përfunduar' }[g] || g;
 }
-function ngjyraRecetes(g) { return g === 'E_ANULUAR' ? 'kuqe' : (g === 'E_DHENE_PLOTESISHT' ? 'jeshile' : (g === 'E_DHENE_PJESERISHT' ? 'portokalli' : '')); }
+function ngjyraRecetes(g) { return g === 'E_ANULUAR' ? 'kuqe' : (g === 'E_DHENE_PLOTESISHT' ? 'jeshile' : (g === 'E_DHENE_PJESERISHT' || g === 'NE_PRITJE' ? 'portokalli' : '')); }
 
 function api(metoda, url, trupi) {
   var o = { method: metoda, headers: {} };
