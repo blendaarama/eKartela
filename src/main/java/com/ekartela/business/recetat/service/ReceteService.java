@@ -16,6 +16,8 @@ public interface ReceteService {
 
     Receta regjistroVendim(Long idParalajmerimi, Vendimi vendimi, String arsyeja);
 
+    RezultatiKontrollit ndryshoRecete(Long idParalajmerimi, List<KerkesaRecete.Rresht> rreshtatERinj);
+
     Receta regjistroDhenie(Long idRreshti, Long idBarnatore, int sasia, LocalDateTime dataOra);
 
     Receta shqyrtoRecete(Long idRecete, KontekstiFarmacistit kontekstiFarmacistit);

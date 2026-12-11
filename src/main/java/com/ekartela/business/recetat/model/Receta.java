@@ -59,6 +59,18 @@ public class Receta {
         rreshtat.add(r);
     }
 
+    // para-kusti: receta eshte E_LESHUAR dhe asnje rresht nuk eshte dhene; perdoret kur mjeku vendos NDRYSHON
+    public void zevendesoRreshtat(List<RreshtiIRecetes> teRinj) {
+        if (gjendja != GjendjaRecetes.E_LESHUAR || rreshtat.stream().anyMatch(RreshtiIRecetes::ngaDhene)) {
+            throw new IllegalStateException("Receta ndryshohet vetem kur eshte E_LESHUAR dhe ende nuk eshte dhene.");
+        }
+        if (teRinj == null || teRinj.isEmpty()) {
+            throw new IllegalArgumentException("Receta duhet te kete te pakten nje rresht.");
+        }
+        rreshtat.clear();
+        rreshtat.addAll(teRinj);
+    }
+
     // para-kusti: receta nuk eshte E_PERFUNDUAR
     public void anulo() {
         if (gjendja == GjendjaRecetes.E_PERFUNDUAR) {

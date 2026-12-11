@@ -90,11 +90,14 @@ public class ReceteServiceImpl implements ReceteService, ReceteSummaryApi {
         return new RezultatiKontrollit(receta, paralajmerimet);
     }
 
-    // VAZHDON kerkon arsye, ANULON e anulon recetën
+    // VAZHDON kerkon arsye, ANULON e anulon recetën; NDRYSHON behet me ndryshoRecete
     @Override
     public Receta regjistroVendim(Long idParalajmerimi, Vendimi vendimi, String arsyeja) {
         ParalajmerimiRecetes p = paralajmerimiRepository.findById(idParalajmerimi)
                 .orElseThrow(() -> new NoSuchElementException("Paralajmerimi nuk ekziston."));
+        if (vendimi == Vendimi.NDRYSHON) {
+            throw new IllegalArgumentException("Per NDRYSHON dergo ilaçet e reja, qe receta te kontrollohet perseri.");
+        }
         p.regjistroVendim(vendimi, arsyeja);
         Receta receta = p.getReceta();
         if (vendimi == Vendimi.ANULON) {
@@ -104,7 +107,45 @@ public class ReceteServiceImpl implements ReceteService, ReceteSummaryApi {
         return receteRepository.save(receta);
     }
 
-    // nuk lejohet dhenie nese ka paralajmerim pa vendim VAZHDON
+    // NDRYSHON: zevendeson rreshtat, merr perseri kontekstin klinik dhe e kontrollon recetën perseri
+    @Override
+    public RezultatiKontrollit ndryshoRecete(Long idParalajmerimi, List<KerkesaRecete.Rresht> rreshtatERinj) {
+        if (rreshtatERinj == null || rreshtatERinj.isEmpty()) {
+            throw new IllegalArgumentException("Receta e ndryshuar duhet te kete te pakten nje rresht.");
+        }
+        ParalajmerimiRecetes p = paralajmerimiRepository.findById(idParalajmerimi)
+                .orElseThrow(() -> new NoSuchElementException("Paralajmerimi nuk ekziston."));
+        if (p.getVendimi() != null) {
+            throw new IllegalStateException("Paralajmerimi ka vendim tashme.");
+        }
+        Receta receta = p.getReceta();
+        KontekstKlinik konteksti = kontekstKlinikApi.merrKontekstinKlinik(receta.getIdPacienti(), receta.getIdVizite(),
+                new KontekstiKerkuesit(receta.getIdMjeku(), "rikontroll i recetes"));
+        if (!"NE_PROCES".equals(konteksti.gjendjaVizites().name())) {
+            throw new IllegalStateException("Vizita nuk eshte aktive.");
+        }
+        // te gjitha paralajmerimet qe presin vendim zgjidhen me NDRYSHON
+        List<ParalajmerimiRecetes> teVjetrat = paralajmerimiRepository.findByRecetaId(receta.getId());
+        for (ParalajmerimiRecetes v : teVjetrat) {
+            if (v.getVendimi() == null) {
+                v.regjistroVendim(Vendimi.NDRYSHON, null);
+            }
+        }
+        paralajmerimiRepository.saveAll(teVjetrat);
+        List<RreshtiIRecetes> teRinj = new java.util.ArrayList<>();
+        for (KerkesaRecete.Rresht rr : rreshtatERinj) {
+            Ilaci ilaci = ilaciRepository.findById(rr.idIlaci())
+                    .orElseThrow(() -> new NoSuchElementException("Ilaci nuk ekziston."));
+            teRinj.add(new RreshtiIRecetes(ilaci, rr.doza(), rr.sasia()));
+        }
+        receta.zevendesoRreshtat(teRinj);
+        receta = receteRepository.save(receta);
+        List<ParalajmerimiRecetes> paralajmerimet = kontrolluesISigurise.kontrollo(receta, konteksti);
+        paralajmerimiRepository.saveAll(paralajmerimet);
+        return new RezultatiKontrollit(receta, paralajmerimet);
+    }
+
+    // nuk lejohet dhenie nese ka paralajmerim qe ende pret vendimin e mjekut
     @Override
     public Receta regjistroDhenie(Long idRreshti, Long idBarnatore, int sasia, LocalDateTime dataOra) {
         Receta receta = receteRepository.findByRreshtatId(idRreshti)
@@ -118,8 +159,8 @@ public class ReceteServiceImpl implements ReceteService, ReceteSummaryApi {
             throw new IllegalStateException("Receta ka skaduar.");
         }
         for (ParalajmerimiRecetes p : paralajmerimiRepository.findByRecetaId(receta.getId())) {
-            if (p.getVendimi() != Vendimi.VAZHDON) {
-                throw new IllegalStateException("Receta ka paralajmerim pa vendim VAZHDON.");
+            if (p.getVendimi() == null) {
+                throw new IllegalStateException("Receta ka paralajmerim pa vendim te mjekut.");
             }
         }
         RreshtiIRecetes rreshti = receta.getRreshtat().stream()

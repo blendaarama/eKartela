@@ -48,6 +48,13 @@ public class ReceteController {
         return RecetaPamje.nga(receteService.regjistroVendim(idParalajmerimi, dto.vendimi(), dto.arsyeja()));
     }
 
+    @PostMapping("/paralajmerimet/{idParalajmerimi}/ndrysho")
+    public RezultatiPamje ndryshoRecete(@PathVariable Long idParalajmerimi, @RequestBody NdryshimDto dto) {
+        List<KerkesaRecete.Rresht> rreshtat = dto.rreshtat() == null ? List.of() : dto.rreshtat().stream()
+                .map(r -> new KerkesaRecete.Rresht(r.idIlaci(), r.doza(), r.sasia())).toList();
+        return RezultatiPamje.nga(receteService.ndryshoRecete(idParalajmerimi, rreshtat));
+    }
+
     @PostMapping("/dhenie")
     public RecetaPamje regjistroDhenie(@RequestBody DhenieDto dto) {
         return RecetaPamje.nga(receteService.regjistroDhenie(dto.idRreshti(), dto.idBarnatore(), dto.sasia(), dto.dataOra()));

@@ -253,7 +253,8 @@ function shfaqRezultatin() {
       } else {
         blloku += '<label>Arsyeja (e detyrueshme kur vazhdon)</label><input type="text" id="arsye' + p.id + '">' +
           '<button onclick="vendos(' + p.id + ',\'VAZHDON\')">Vazhdo me recetën</button>' +
-          '<button class="dytesor" onclick="vendos(' + p.id + ',\'NDRYSHON\')">Do ta ndryshoj</button>' +
+          '<button class="dytesor" onclick="ndrysho(' + p.id + ')">Do ta ndryshoj</button>' +
+          '<br><small>Për ta ndryshuar: zgjidh ilaçet e reja te karta 3, pastaj kliko "Do ta ndryshoj". Receta kontrollohet përsëri.</small>' +
           '<button class="rrezik" onclick="vendos(' + p.id + ',\'ANULON\')">Anulo recetën</button>';
       }
       h += kuti('kujdes', blloku);
@@ -289,6 +290,23 @@ function vendos(id, vendimi) {
     } else {
       $('rezRecete').insertAdjacentHTML('afterbegin', kuti('gabim', esc(mesazhGabimi(r))));
       ditar('Recetat', 'vendimi u refuzua: ' + mesazhGabimi(r), false);
+    }
+  });
+}
+
+function ndrysho(id) {
+  var rreshtat = [];
+  ilacet.forEach(function (i) { if ($('il' + i.id).checked) { rreshtat.push({ idIlaci: i.id, doza: '1x3', sasia: parseInt($('sa' + i.id).value, 10) || 1 }); } });
+  if (!rreshtat.length) { $('rezRecete').insertAdjacentHTML('afterbegin', kuti('gabim', 'Zgjidh të paktën një ilaç te karta 3.')); return; }
+  api('POST', '/api/recetat/paralajmerimet/' + id + '/ndrysho', { rreshtat: rreshtat }).then(function (r) {
+    if (r.ok) {
+      s.receta = r.json.receta; s.paralajmerimet = r.json.paralajmerimet; s.vendimet = {};
+      shfaqRezultatin();
+      ditar('Recetat', 'mjeku vendosi NDRYSHON; receta e ndryshuar u kontrollua përsëri (pyeti përsëri Kartelën Klinike)', true);
+      ditar('Recetat', r.json.kaRrezik ? ('kontrolli i ri gjeti ' + r.json.paralajmerimet.length + ' paralajmërim(e)') : 'kontrolli i ri nuk gjeti rrezik', r.json.kaRrezik ? false : true);
+    } else {
+      $('rezRecete').insertAdjacentHTML('afterbegin', kuti('gabim', esc(mesazhGabimi(r))));
+      ditar('Recetat', 'ndryshimi u refuzua: ' + mesazhGabimi(r), false);
     }
   });
 }
