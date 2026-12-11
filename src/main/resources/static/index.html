@@ -162,7 +162,7 @@ function gjendjaVizites(g) { return g === 'NE_PROCES' ? 'Në proces' : g === 'E_
 function gjendjaRecetes(g) {
   return { E_LESHUAR: 'E lëshuar', NE_PRITJE: 'Pret vendimin e mjekut', E_DHENE_PJESERISHT: 'Dhënë pjesërisht', E_DHENE_PLOTESISHT: 'Dhënë plotësisht', E_ANULUAR: 'E anuluar', E_PERFUNDUAR: 'E përfunduar' }[g] || g;
 }
-function ngjyraRecetes(g) { return g === 'E_ANULUAR' ? 'kuqe' : (g === 'E_DHENE_PLOTESISHT' ? 'jeshile' : (g === 'E_DHENE_PJESERISHT' || g === 'NE_PRITJE' ? 'portokalli' : '')); }
+function ngjyraRecetes(g) { return g === 'E_ANULUAR' || g === 'E_PERFUNDUAR' ? 'kuqe' : (g === 'E_DHENE_PLOTESISHT' ? 'jeshile' : (g === 'E_DHENE_PJESERISHT' || g === 'NE_PRITJE' ? 'portokalli' : '')); }
 
 function api(metoda, url, trupi) {
   var o = { method: metoda, headers: {} };

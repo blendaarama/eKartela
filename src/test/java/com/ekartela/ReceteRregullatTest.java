@@ -103,6 +103,8 @@ class ReceteRregullatTest {
 
         assertThrows(IllegalStateException.class,
                 () -> recete.regjistroDhenie(idRresht, b.getId(), 5, LocalDateTime.now()));
+        assertEquals(com.ekartela.business.recetat.model.GjendjaRecetes.E_PERFUNDUAR,
+                recetat.findById(ruajtur.getId()).orElseThrow().getGjendja());
     }
 
     @Test

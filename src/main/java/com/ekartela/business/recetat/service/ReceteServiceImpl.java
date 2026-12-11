@@ -164,7 +164,9 @@ public class ReceteServiceImpl implements ReceteService, ReceteSummaryApi {
     }
 
     // nuk lejohet dhenie nese ka paralajmerim qe ende pret vendimin e mjekut
+    // noRollbackFor: kur receta ka skaduar, gjendja E_PERFUNDUAR ruhet edhe pse dhenia refuzohet
     @Override
+    @Transactional(noRollbackFor = IllegalStateException.class)
     public Receta regjistroDhenie(Long idRreshti, Long idBarnatore, int sasia, LocalDateTime dataOra) {
         Receta receta = receteRepository.findByRreshtatId(idRreshti)
                 .orElseThrow(() -> new NoSuchElementException("Rreshti nuk ekziston."));
@@ -176,8 +178,9 @@ public class ReceteServiceImpl implements ReceteService, ReceteSummaryApi {
         if (receta.getGjendja() == GjendjaRecetes.E_ANULUAR || !receta.eshteEVlefshme()) {
             throw new IllegalStateException("Receta nuk eshte e vlefshme per dhenie.");
         }
-        if (receta.eshteESkaduar()) {
-            throw new IllegalStateException("Receta ka skaduar.");
+        if (receta.perfundoNeseKaSkaduar()) {
+            receteRepository.save(receta);
+            throw new IllegalStateException("Receta ka skaduar dhe tani eshte E_PERFUNDUAR.");
         }
         for (ParalajmerimiRecetes p : paralajmerimiRepository.findByRecetaId(receta.getId())) {
             if (p.getVendimi() == null) {
@@ -191,21 +194,29 @@ public class ReceteServiceImpl implements ReceteService, ReceteSummaryApi {
         return receteRepository.save(receta);
     }
 
-    // vetem lexim, asgje nuk ndryshon
+    // farmacisti e sheh recetën; nese ka skaduar, shenohet E_PERFUNDUAR
     @Override
-    @Transactional(readOnly = true)
     public Receta shqyrtoRecete(Long idRecete, KontekstiFarmacistit kontekstiFarmacistit) {
         barnatorjaRepository.findById(kontekstiFarmacistit.idBarnatorja())
                 .orElseThrow(() -> new NoSuchElementException("Farmacisti nuk eshte i autorizuar."));
-        return receteRepository.findById(idRecete)
+        Receta receta = receteRepository.findById(idRecete)
                 .orElseThrow(() -> new NoSuchElementException("Receta nuk ekziston."));
+        if (receta.perfundoNeseKaSkaduar()) {
+            receta = receteRepository.save(receta);
+        }
+        return receta;
     }
 
-    // e perdor moduli Klinik per historikun
+    // e perdor moduli Klinik per historikun; recetat e skaduara shenohen E_PERFUNDUAR
     @Override
-    @Transactional(readOnly = true)
     public List<ReceteSummary> merrPermbledhjeRecete(Long idVizite) {
-        return receteRepository.findByIdVizite(idVizite).stream()
+        List<Receta> teVizites = receteRepository.findByIdVizite(idVizite);
+        for (Receta r : teVizites) {
+            if (r.perfundoNeseKaSkaduar()) {
+                receteRepository.save(r);
+            }
+        }
+        return teVizites.stream()
                 .map(r -> new ReceteSummary(r.getId(), r.getIdVizite(), r.getGjendja().name(), r.getDataOra(),
                         vendimetEMjekut(r)))
                 .toList();

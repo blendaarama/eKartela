@@ -107,6 +107,15 @@ public class Receta {
         gjendja = teGjithaPlote ? GjendjaRecetes.E_DHENE_PLOTESISHT : GjendjaRecetes.E_DHENE_PJESERISHT;
     }
 
+    // kur kalon afati, receta perfundon (pervec kur eshte anuluar); kthen true nese gjendja ndryshoi
+    public boolean perfundoNeseKaSkaduar() {
+        if (eshteESkaduar() && gjendja != GjendjaRecetes.E_ANULUAR && gjendja != GjendjaRecetes.E_PERFUNDUAR) {
+            gjendja = GjendjaRecetes.E_PERFUNDUAR;
+            return true;
+        }
+        return false;
+    }
+
     public boolean eshteESkaduar() {
         return LocalDateTime.now().isAfter(vlefshmeriaDeri);
     }
