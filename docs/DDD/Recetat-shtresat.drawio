@@ -1,9 +1,15 @@
-<mxfile host="Electron" agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/29.6.6 Chrome/144.0.7559.236 Electron/40.8.4 Safari/537.36" version="29.6.6" pages="1">
+<mxfile host="Electron" agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/29.6.6 Chrome/144.0.7559.236 Electron/40.8.4 Safari/537.36" version="29.6.6">
   <diagram id="lcotUuDh4j-HQgpC2CkW" name="Page-4">
-    <mxGraphModel dx="1458" dy="522" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+    <mxGraphModel dx="2724" dy="1646" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
+        <mxCell id="frame-recetat" parent="1" style="shape=folder;tabWidth=330;tabHeight=30;tabPosition=left;fontStyle=1;html=1;whiteSpace=wrap;fillColor=default;align=left;verticalAlign=top;spacingLeft=8;spacingTop=2;" value="Moduli i Recetave dhe Sigurisë së Barnave" vertex="1">
+          <mxGeometry height="750" width="1250" x="10" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="frame-klinik" parent="1" style="shape=folder;tabWidth=210;tabHeight=30;tabPosition=left;fontStyle=1;html=1;whiteSpace=wrap;fillColor=default;align=left;verticalAlign=top;spacingLeft=8;spacingTop=2;" value="Moduli i Kartelës Klinike" vertex="1">
+          <mxGeometry height="160" width="460" x="-500" y="470" as="geometry" />
+        </mxCell>
         <mxCell id="XzMmytoISMG_UIsJAEZl-1" parent="1" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=26;fillColor=none;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;strokeColor=default;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;fontFamily=Helvetica;fontSize=12;fontColor=default;" value="ReceteController" vertex="1">
           <mxGeometry height="156" width="380" x="40" y="70" as="geometry" />
         </mxCell>
@@ -78,7 +84,7 @@
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="XzMmytoISMG_UIsJAEZl-39" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;strokeColor=default;spacingLeft=4;spacingRight=4;fontFamily=Helvetica;fontSize=12;fontColor=default;fillColor=none;gradientColor=none;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;&amp;lt;&amp;lt;Interface&amp;gt;&amp;gt;&lt;/i&gt;&lt;br&gt;&lt;b&gt;KontekstKlinikApi&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+merrKontekstinKlinik(Long idPacienti, Long idVizite, KontekstiKerkuesit)&lt;/p&gt;" vertex="1">
-          <mxGeometry height="70" width="420" x="-210" y="540" as="geometry" />
+          <mxGeometry height="70" width="420" x="-480" y="540" as="geometry" />
         </mxCell>
         <mxCell id="XzMmytoISMG_UIsJAEZl-40" edge="1" parent="1" source="XzMmytoISMG_UIsJAEZl-7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.324;entryY=0.007;entryDx=0;entryDy=0;entryPerimeter=0;fontFamily=Helvetica;fontSize=12;fontColor=default;dashed=1;endArrow=open;endFill=0;" target="XzMmytoISMG_UIsJAEZl-39">
           <mxGeometry relative="1" as="geometry" />
