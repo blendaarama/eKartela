@@ -266,7 +266,7 @@ function shfaqRezultatin() {
 $('btnRecete').onclick = function () {
   if (!s.vizita) { $('rezRecete').innerHTML = kuti('gabim', 'Fillimisht hap një vizitë (karta 2).'); return; }
   var rreshtat = [];
-  ilacet.forEach(function (i) { if ($('il' + i.id).checked) { rreshtat.push({ idIlaci: i.id, doza: '1x3', sasia: parseInt($('sa' + i.id).value, 10) || 1 }); } });
+  ilacet.forEach(function (i) { if ($('il' + i.id).checked) { rreshtat.push({ idIlaci: i.id, doza: '1x3', sasia: parseInt($('sa' + i.id).value, 10) || 1, udhezimet: 'pas ngrënies', kohezgjatja: '7 ditë' }); } });
   if (!rreshtat.length) { $('rezRecete').innerHTML = kuti('gabim', 'Zgjidh të paktën një ilaç.'); return; }
   api('POST', '/api/recetat/kontrollo', { idPacienti: idPacienti(), idMjeku: 1, idVizite: s.vizita.id, rreshtat: rreshtat }).then(function (r) {
     if (r.ok) {
@@ -296,7 +296,7 @@ function vendos(id, vendimi) {
 
 function ndrysho(id) {
   var rreshtat = [];
-  ilacet.forEach(function (i) { if ($('il' + i.id).checked) { rreshtat.push({ idIlaci: i.id, doza: '1x3', sasia: parseInt($('sa' + i.id).value, 10) || 1 }); } });
+  ilacet.forEach(function (i) { if ($('il' + i.id).checked) { rreshtat.push({ idIlaci: i.id, doza: '1x3', sasia: parseInt($('sa' + i.id).value, 10) || 1, udhezimet: 'pas ngrënies', kohezgjatja: '7 ditë' }); } });
   if (!rreshtat.length) { $('rezRecete').insertAdjacentHTML('afterbegin', kuti('gabim', 'Zgjidh të paktën një ilaç te karta 3.')); return; }
   api('POST', '/api/recetat/paralajmerimet/' + id + '/ndrysho', { rreshtat: rreshtat }).then(function (r) {
     if (r.ok) {
@@ -402,7 +402,7 @@ function ngarkoIlacet() {
     ilacet = r.json;
     $('listaIlaceve').innerHTML = ilacet.map(function (i) {
       return '<div class="ilace"><input type="checkbox" id="il' + i.id + '"><label for="il' + i.id + '" style="margin:0">' +
-        esc(i.emri) + ' <span class="bosh">(' + esc(i.substancaAktive) + ')</span></label> sasia <input type="number" id="sa' + i.id + '" value="10" min="1"></div>';
+        esc(i.emri) + ' <span class="bosh">(' + esc(i.substancaAktive) + (i.fuqia ? ', ' + esc(i.fuqia) : '') + ')</span></label> sasia <input type="number" id="sa' + i.id + '" value="10" min="1"></div>';
     }).join('');
   });
 }

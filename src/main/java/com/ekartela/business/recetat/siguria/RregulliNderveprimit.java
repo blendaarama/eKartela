@@ -33,7 +33,7 @@ public class RregulliNderveprimit implements RregulliISigurise {
                 for (NderveprimiBarnave n : tegjitha) {
                     if (n.perfshin(rreshtat.get(i).getIlaci(), rreshtat.get(j).getIlaci())) {
                         String mesazhi = "Nderveprim mes " + rreshtat.get(i).getIlaci().getEmri()
-                                + " dhe " + rreshtat.get(j).getIlaci().getEmri() + ": " + n.getPershkrimi();
+                                + " dhe " + rreshtat.get(j).getIlaci().getEmri() + ": " + n.getPershkrimi() + rekomandimi(n);
                         gjetjet.add(ParalajmerimiFactory.ngaNderveprimi(r, n, mesazhi));
                     }
                 }
@@ -49,7 +49,7 @@ public class RregulliNderveprimit implements RregulliISigurise {
                     for (NderveprimiBarnave n : tegjitha) {
                         if (n.perfshin(iRi.getIlaci(), aktiv.getIlaci())) {
                             String mesazhi = "Nderveprim mes " + iRi.getIlaci().getEmri() + " dhe " + aktiv.getIlaci().getEmri()
-                                    + " (barne aktive nga receta nr. " + tjeter.getId() + "): " + n.getPershkrimi();
+                                    + " (barne aktive nga receta nr. " + tjeter.getId() + "): " + n.getPershkrimi() + rekomandimi(n);
                             gjetjet.add(ParalajmerimiFactory.ngaNderveprimi(r, n, mesazhi));
                         }
                     }
@@ -57,5 +57,10 @@ public class RregulliNderveprimit implements RregulliISigurise {
             }
         }
         return gjetjet;
+    }
+
+    // shton rekomandimin ne mesazh kur rregulli e ka
+    private static String rekomandimi(NderveprimiBarnave n) {
+        return n.getRekomandimi() == null || n.getRekomandimi().isBlank() ? "" : "; rekomandimi: " + n.getRekomandimi();
     }
 }

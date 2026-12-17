@@ -34,12 +34,14 @@ public class TeDhenatFillestare {
             mjeket.save(new Mjeku("LIC-001", "Mjek", "Test", "Mjekesi e pergjithshme"));
             institucionet.save(new Institucioni("Institucion Test", "Qender shendetesore", "Prishtine"));
 
-            Ilaci amoksicilin = ilacet.save(new Ilaci("Amoksicilin", "Penicilina", "kapsula"));
-            Ilaci ibuprofen = ilacet.save(new Ilaci("Ibuprofen", "Ibuprofen", "tableta"));
-            Ilaci aspirin = ilacet.save(new Ilaci("Aspirin", "Acid acetilsalicilik", "tableta"));
+            Ilaci amoksicilin = ilacet.save(new Ilaci("Amoksicilin", "Penicilina", "J01CA04", "kapsula", "500 mg"));
+            Ilaci ibuprofen = ilacet.save(new Ilaci("Ibuprofen", "Ibuprofen", "M01AE01", "tableta", "400 mg"));
+            Ilaci aspirin = ilacet.save(new Ilaci("Aspirin", "Acid acetilsalicilik", "N02BA01", "tableta", "500 mg"));
             barnatoret.save(new Barnatorja("Barnatore Test", "Prishtine"));
             nderveprimet.save(new NderveprimiBarnave(ibuprofen, aspirin, "mesatare",
-                    "rrezik per gjakderdhje te stomakut"));
+                    "rrezik per gjakderdhje te stomakut",
+                    "shmangni perdorimin e njekohshem ose konsultohuni me mjekun",
+                    "te dhena demonstruese"));
         };
     }
 }

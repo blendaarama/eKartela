@@ -21,6 +21,8 @@ public class RreshtiIRecetes {
     private String doza;
     private int sasia;
     private int sasiaEMbetur;
+    private String udhezimet;
+    private String kohezgjatja;
 
     @ManyToOne
     private Ilaci ilaci;
@@ -32,6 +34,10 @@ public class RreshtiIRecetes {
     protected RreshtiIRecetes() { }
 
     public RreshtiIRecetes(Ilaci ilaci, String doza, int sasia) {
+        this(ilaci, doza, sasia, null, null);
+    }
+
+    public RreshtiIRecetes(Ilaci ilaci, String doza, int sasia, String udhezimet, String kohezgjatja) {
         if (ilaci == null) {
             throw new IllegalArgumentException("Rreshti duhet te ket ilac.");
         }
@@ -45,6 +51,8 @@ public class RreshtiIRecetes {
         this.doza = doza;
         this.sasia = sasia;
         this.sasiaEMbetur = sasia;
+        this.udhezimet = udhezimet;
+        this.kohezgjatja = kohezgjatja;
     }
 
     // regjistron nje dhenie dhe zvogelon sasine e mbetur
@@ -66,6 +74,8 @@ public class RreshtiIRecetes {
     public String getDoza() { return doza; }
     public int getSasia() { return sasia; }
     public int getSasiaEMbetur() { return sasiaEMbetur; }
+    public String getUdhezimet() { return udhezimet; }
+    public String getKohezgjatja() { return kohezgjatja; }
     public Ilaci getIlaci() { return ilaci; }
     public List<Dhenia> getDhenijet() { return List.copyOf(dhenijet); }
 }

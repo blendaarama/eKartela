@@ -27,6 +27,7 @@ public class Receta {
 
     private LocalDateTime dataOra;
     private LocalDateTime vlefshmeriaDeri;
+    private int rimbushjetELejuara;
 
     @Enumerated(EnumType.STRING)
     private GjendjaRecetes gjendja;
@@ -38,11 +39,19 @@ public class Receta {
     protected Receta() { }
 
     public Receta(Long idPacienti, Long idMjeku, Long idVizite) {
-        this(idPacienti, idMjeku, idVizite, LocalDateTime.now());
+        this(idPacienti, idMjeku, idVizite, LocalDateTime.now(), 0);
     }
 
-    // receta vlen 30 dite nga data e leshimit
     public Receta(Long idPacienti, Long idMjeku, Long idVizite, LocalDateTime dataOra) {
+        this(idPacienti, idMjeku, idVizite, dataOra, 0);
+    }
+
+    // receta vlen 30 dite nga data e leshimit; rimbushjet e lejuara nuk jane negative
+    public Receta(Long idPacienti, Long idMjeku, Long idVizite, LocalDateTime dataOra, int rimbushjetELejuara) {
+        if (rimbushjetELejuara < 0) {
+            throw new IllegalArgumentException("Rimbushjet e lejuara nuk mund te jene negative.");
+        }
+        this.rimbushjetELejuara = rimbushjetELejuara;
         this.idPacienti = idPacienti;
         this.idMjeku = idMjeku;
         this.idVizite = idVizite;
@@ -126,6 +135,7 @@ public class Receta {
     public Long getIdVizite() { return idVizite; }
     public LocalDateTime getDataOra() { return dataOra; }
     public LocalDateTime getVlefshmeriaDeri() { return vlefshmeriaDeri; }
+    public int getRimbushjetELejuara() { return rimbushjetELejuara; }
     public GjendjaRecetes getGjendja() { return gjendja; }
     public List<RreshtiIRecetes> getRreshtat() { return List.copyOf(rreshtat); }
 }

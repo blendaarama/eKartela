@@ -50,14 +50,14 @@ public class ReceteServiceImpl implements ReceteService, ReceteSummaryApi {
     }
 
     @Override
-    public Ilaci regjistroIlac(String emri, String substancaAktive, String forma) {
+    public Ilaci regjistroIlac(String emri, String substancaAktive, String kodiATC, String forma, String fuqia) {
         if (emri == null || emri.isBlank() || substancaAktive == null || substancaAktive.isBlank()) {
             throw new IllegalArgumentException("Emri dhe substanca aktive jane te detyrueshme.");
         }
         if (ilaciRepository.existsByEmriIgnoreCase(emri.trim())) {
             throw new IllegalStateException("Ilaci " + emri.trim() + " ekziston tashme.");
         }
-        return ilaciRepository.save(new Ilaci(emri.trim(), substancaAktive.trim(), forma));
+        return ilaciRepository.save(new Ilaci(emri.trim(), substancaAktive.trim(), kodiATC, forma, fuqia));
     }
 
     @Override
@@ -77,11 +77,11 @@ public class ReceteServiceImpl implements ReceteService, ReceteSummaryApi {
             throw new IllegalStateException("Vizita nuk eshte aktive.");
         }
 
-        Receta receta = new Receta(k.idPacienti(), k.idMjeku(), k.idVizite());
+        Receta receta = new Receta(k.idPacienti(), k.idMjeku(), k.idVizite(), LocalDateTime.now(), k.rimbushjetELejuara());
         for (KerkesaRecete.Rresht rr : k.rreshtat()) {
             Ilaci ilaci = ilaciRepository.findById(rr.idIlaci())
                     .orElseThrow(() -> new NoSuchElementException("Ilaci nuk ekziston."));
-            receta.shtoRresht(new RreshtiIRecetes(ilaci, rr.doza(), rr.sasia()));
+            receta.shtoRresht(new RreshtiIRecetes(ilaci, rr.doza(), rr.sasia(), rr.udhezimet(), rr.kohezgjatja()));
         }
         receta = receteRepository.save(receta);
 
@@ -148,7 +148,7 @@ public class ReceteServiceImpl implements ReceteService, ReceteSummaryApi {
         for (KerkesaRecete.Rresht rr : rreshtatERinj) {
             Ilaci ilaci = ilaciRepository.findById(rr.idIlaci())
                     .orElseThrow(() -> new NoSuchElementException("Ilaci nuk ekziston."));
-            teRinj.add(new RreshtiIRecetes(ilaci, rr.doza(), rr.sasia()));
+            teRinj.add(new RreshtiIRecetes(ilaci, rr.doza(), rr.sasia(), rr.udhezimet(), rr.kohezgjatja()));
         }
         receta.zevendesoRreshtat(teRinj);
         receta = receteRepository.save(receta);
@@ -167,7 +167,7 @@ public class ReceteServiceImpl implements ReceteService, ReceteSummaryApi {
     // noRollbackFor: kur receta ka skaduar, gjendja E_PERFUNDUAR ruhet edhe pse dhenia refuzohet
     @Override
     @Transactional(noRollbackFor = IllegalStateException.class)
-    public Receta regjistroDhenie(Long idRreshti, Long idBarnatore, int sasia, LocalDateTime dataOra) {
+    public Receta regjistroDhenie(Long idRreshti, Long idBarnatore, int sasia, LocalDateTime dataOra, String zevendesim) {
         Receta receta = receteRepository.findByRreshtatId(idRreshti)
                 .orElseThrow(() -> new NoSuchElementException("Rreshti nuk ekziston."));
         Barnatorja barnatorja = barnatorjaRepository.findById(idBarnatore)
@@ -189,7 +189,7 @@ public class ReceteServiceImpl implements ReceteService, ReceteSummaryApi {
         }
         RreshtiIRecetes rreshti = receta.getRreshtat().stream()
                 .filter(r -> r.getId().equals(idRreshti)).findFirst().orElseThrow();
-        rreshti.shtoDhenie(new Dhenia(barnatorja, sasia, dataOra));
+        rreshti.shtoDhenie(new Dhenia(barnatorja, sasia, dataOra, zevendesim));
         receta.perditesoGjendjenPasDhenies();
         return receteRepository.save(receta);
     }

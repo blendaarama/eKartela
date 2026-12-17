@@ -8,7 +8,7 @@ import java.time.LocalDateTime;
 
 public interface ReceteService {
 
-    Ilaci regjistroIlac(String emri, String substancaAktive, String forma);
+    Ilaci regjistroIlac(String emri, String substancaAktive, String kodiATC, String forma, String fuqia);
 
     List<Ilaci> listoIlacet();
 
@@ -18,7 +18,7 @@ public interface ReceteService {
 
     RezultatiKontrollit ndryshoRecete(Long idParalajmerimi, List<KerkesaRecete.Rresht> rreshtatERinj);
 
-    Receta regjistroDhenie(Long idRreshti, Long idBarnatore, int sasia, LocalDateTime dataOra);
+    Receta regjistroDhenie(Long idRreshti, Long idBarnatore, int sasia, LocalDateTime dataOra, String zevendesim);
 
     Receta shqyrtoRecete(Long idRecete, KontekstiFarmacistit kontekstiFarmacistit);
 }

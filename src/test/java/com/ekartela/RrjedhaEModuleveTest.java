@@ -78,15 +78,15 @@ class RrjedhaEModuleveTest {
         Barnatorja b = barnatoret.findAll().get(0);
 
         assertThrows(IllegalStateException.class,
-                () -> recete.regjistroDhenie(idRresht, b.getId(), 5, LocalDateTime.now()));
+                () -> recete.regjistroDhenie(idRresht, b.getId(), 5, LocalDateTime.now(), null));
         assertThrows(IllegalArgumentException.class,
                 () -> recete.regjistroVendim(idParalajmerim, Vendimi.VAZHDON, ""));
 
         Receta paVendimit = recete.regjistroVendim(idParalajmerim, Vendimi.VAZHDON, "benefiti eshte me i madh");
         assertEquals(GjendjaRecetes.E_LESHUAR, paVendimit.getGjendja());
-        Receta pas1 = recete.regjistroDhenie(idRresht, b.getId(), 5, LocalDateTime.now());
+        Receta pas1 = recete.regjistroDhenie(idRresht, b.getId(), 5, LocalDateTime.now(), null);
         assertEquals(GjendjaRecetes.E_DHENE_PJESERISHT, pas1.getGjendja());
-        Receta pas2 = recete.regjistroDhenie(idRresht, b.getId(), 5, LocalDateTime.now());
+        Receta pas2 = recete.regjistroDhenie(idRresht, b.getId(), 5, LocalDateTime.now(), null);
         assertEquals(GjendjaRecetes.E_DHENE_PLOTESISHT, pas2.getGjendja());
     }
 
@@ -185,7 +185,7 @@ class RrjedhaEModuleveTest {
         assertFalse(r3.kaRrezik());
         assertEquals(GjendjaRecetes.E_LESHUAR, r3.receta().getGjendja());
         Barnatorja b = barnatoret.findAll().get(0);
-        Receta pas = recete.regjistroDhenie(r3.receta().getRreshtat().get(0).getId(), b.getId(), 5, LocalDateTime.now());
+        Receta pas = recete.regjistroDhenie(r3.receta().getRreshtat().get(0).getId(), b.getId(), 5, LocalDateTime.now(), null);
         assertEquals(GjendjaRecetes.E_DHENE_PJESERISHT, pas.getGjendja());
     }
 

@@ -85,9 +85,9 @@ class ReceteRregullatTest {
         Barnatorja b = barnatoret.findAll().get(0);
 
         assertThrows(IllegalArgumentException.class,
-                () -> recete.regjistroDhenie(idRresht, b.getId(), 11, LocalDateTime.now()));
+                () -> recete.regjistroDhenie(idRresht, b.getId(), 11, LocalDateTime.now(), null));
         assertThrows(IllegalArgumentException.class,
-                () -> recete.regjistroDhenie(idRresht, b.getId(), 0, LocalDateTime.now()));
+                () -> recete.regjistroDhenie(idRresht, b.getId(), 0, LocalDateTime.now(), null));
     }
 
     @Test
@@ -102,7 +102,7 @@ class ReceteRregullatTest {
         Barnatorja b = barnatoret.findAll().get(0);
 
         assertThrows(IllegalStateException.class,
-                () -> recete.regjistroDhenie(idRresht, b.getId(), 5, LocalDateTime.now()));
+                () -> recete.regjistroDhenie(idRresht, b.getId(), 5, LocalDateTime.now(), null));
         assertEquals(com.ekartela.business.recetat.model.GjendjaRecetes.E_PERFUNDUAR,
                 recetat.findById(ruajtur.getId()).orElseThrow().getGjendja());
     }

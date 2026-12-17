@@ -32,15 +32,16 @@ public class ReceteController {
 
     @PostMapping("/ilacet")
     public IlaciPamje regjistroIlac(@RequestBody IlaciDto dto) {
-        return IlaciPamje.nga(receteService.regjistroIlac(dto.emri(), dto.substancaAktive(), dto.forma()));
+        return IlaciPamje.nga(receteService.regjistroIlac(dto.emri(), dto.substancaAktive(), dto.kodiATC(), dto.forma(), dto.fuqia()));
     }
 
     @PostMapping("/kontrollo")
     public RezultatiPamje kontrolloRecete(@RequestBody KerkesaReceteDto dto) {
         List<KerkesaRecete.Rresht> rreshtat = dto.rreshtat().stream()
-                .map(r -> new KerkesaRecete.Rresht(r.idIlaci(), r.doza(), r.sasia())).toList();
+                .map(r -> new KerkesaRecete.Rresht(r.idIlaci(), r.doza(), r.sasia(), r.udhezimet(), r.kohezgjatja())).toList();
+        int rimbushjet = dto.rimbushjetELejuara() == null ? 0 : dto.rimbushjetELejuara();
         return RezultatiPamje.nga(receteService.kontrolloRecete(
-                new KerkesaRecete(dto.idPacienti(), dto.idMjeku(), dto.idVizite(), rreshtat)));
+                new KerkesaRecete(dto.idPacienti(), dto.idMjeku(), dto.idVizite(), rimbushjet, rreshtat)));
     }
 
     @PostMapping("/paralajmerimet/{idParalajmerimi}/vendim")
@@ -51,13 +52,13 @@ public class ReceteController {
     @PostMapping("/paralajmerimet/{idParalajmerimi}/ndrysho")
     public RezultatiPamje ndryshoRecete(@PathVariable Long idParalajmerimi, @RequestBody NdryshimDto dto) {
         List<KerkesaRecete.Rresht> rreshtat = dto.rreshtat() == null ? List.of() : dto.rreshtat().stream()
-                .map(r -> new KerkesaRecete.Rresht(r.idIlaci(), r.doza(), r.sasia())).toList();
+                .map(r -> new KerkesaRecete.Rresht(r.idIlaci(), r.doza(), r.sasia(), r.udhezimet(), r.kohezgjatja())).toList();
         return RezultatiPamje.nga(receteService.ndryshoRecete(idParalajmerimi, rreshtat));
     }
 
     @PostMapping("/dhenie")
     public RecetaPamje regjistroDhenie(@RequestBody DhenieDto dto) {
-        return RecetaPamje.nga(receteService.regjistroDhenie(dto.idRreshti(), dto.idBarnatore(), dto.sasia(), dto.dataOra()));
+        return RecetaPamje.nga(receteService.regjistroDhenie(dto.idRreshti(), dto.idBarnatore(), dto.sasia(), dto.dataOra(), dto.zevendesim()));
     }
 
     @GetMapping("/{idRecete}")

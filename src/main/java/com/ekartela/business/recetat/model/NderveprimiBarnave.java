@@ -15,6 +15,8 @@ public class NderveprimiBarnave {
 
     private String ashpersia;
     private String pershkrimi;
+    private String rekomandimi;
+    private String burimi;
 
     @ManyToOne
     private Ilaci ilaciA;
@@ -25,10 +27,17 @@ public class NderveprimiBarnave {
     protected NderveprimiBarnave() { }
 
     public NderveprimiBarnave(Ilaci ilaciA, Ilaci ilaciB, String ashpersia, String pershkrimi) {
+        this(ilaciA, ilaciB, ashpersia, pershkrimi, null, null);
+    }
+
+    public NderveprimiBarnave(Ilaci ilaciA, Ilaci ilaciB, String ashpersia, String pershkrimi,
+                              String rekomandimi, String burimi) {
         this.ilaciA = ilaciA;
         this.ilaciB = ilaciB;
         this.ashpersia = ashpersia;
         this.pershkrimi = pershkrimi;
+        this.rekomandimi = rekomandimi;
+        this.burimi = burimi;
     }
 
     // true nese ky nderveprim vlen per te dy ilaçet, ne cdo renditje
@@ -40,6 +49,8 @@ public class NderveprimiBarnave {
     public Long getId() { return id; }
     public String getAshpersia() { return ashpersia; }
     public String getPershkrimi() { return pershkrimi; }
+    public String getRekomandimi() { return rekomandimi; }
+    public String getBurimi() { return burimi; }
     public Ilaci getIlaciA() { return ilaciA; }
     public Ilaci getIlaciB() { return ilaciB; }
 }

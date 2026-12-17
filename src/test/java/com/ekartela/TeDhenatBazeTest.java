@@ -66,8 +66,8 @@ class TeDhenatBazeTest {
     @Test
     void ilaciIRiShtohetPorNukPerseritet() {
         int para = recete.listoIlacet().size();
-        recete.regjistroIlac("Paracetamol", "Paracetamol", "tableta");
+        recete.regjistroIlac("Paracetamol", "Paracetamol", "N02BE01", "tableta", "500 mg");
         assertEquals(para + 1, recete.listoIlacet().size());
-        assertThrows(IllegalStateException.class, () -> recete.regjistroIlac("paracetamol", "Paracetamol", "tableta"));
+        assertThrows(IllegalStateException.class, () -> recete.regjistroIlac("paracetamol", "Paracetamol", "N02BE01", "tableta", "500 mg"));
     }
 }
